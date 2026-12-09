@@ -4,6 +4,8 @@
 
 Estado de la propuesta al 9 de diciembre de 2026. El informe de curso se redactará en LaTeX cuando se hayan obtenido los resultados.
 
+La ejecución de esta propuesta está documentada en el [informe de Vivienda](informe/vivienda.pdf). El [README](README.md) contiene los datos agregados, las decisiones sobre los cortes y los comandos de reproducción.
+
 ## Resumen
 
 Dos comunas con igual proporción de lados de manzana en estratos 1 y 2 pueden diferir en saneamiento, materiales de la vivienda o densidad de ocupación. El proyecto examinará qué parte de esa diversidad conserva una descripción de bajo rango y cuánto se pierde al resumir cada comuna por su composición de estratos. Se construirán indicadores a partir del Sisbén IV y de la estratificación distrital. Se estimarán componentes principales mediante descomposición en valores singulares (SVD) y se medirá la sensibilidad de los perfiles a la elección de indicadores y a la influencia de cada comuna. Los tabulados distritales de déficit permitirán contrastar los perfiles cuando coincidan sus definiciones y cortes. La evolución del precio de vivienda nueva se describirá en la escala municipal que publica el DANE. El aporte al curso de Física consiste en definir observables, interpretar el espectro de una matriz de mediciones y cuantificar la pérdida de información de una aproximación.

@@ -1,0 +1,11 @@
+> python -m vivienda.perfiles
+componente  valor_singular  varianza_pct  acumulada_pct
+       CP1           6.405        65.113         65.113
+       CP2           4.241        28.554         93.667
+       CP3           1.997         6.333        100.000
+
+> python -m vivienda.contraste
+indicador  n_comunas  mae_estrato  mae_media
+mediana_personas_doc_por_cuarto         22       0.1597     0.1838
+          pct_piso_tierra_arena         22       0.9738     0.9621
+         pct_sin_alcantarillado         22       5.8257     5.3884

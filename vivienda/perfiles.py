@@ -93,6 +93,29 @@ def figura_perfiles(x, coordenadas, destino):
     fig.savefig(destino)
 
 
+def figura_reconstruccion(espectro, errores, destino):
+    fig = Figure(figsize=(10, 3.4), dpi=150)
+    FigureCanvasAgg(fig)
+    ejes = fig.subplots(1, 4)
+    fig.subplots_adjust(left=.07, right=.98, top=.76, bottom=.23, wspace=.62)
+    fig.text(.07, .91, "Variación entre comunas y pérdida al reconstruir los indicadores", size=14, weight="bold")
+    ejes[0].bar(espectro.componente, espectro.varianza_pct, color="#365988", width=.65)
+    ejes[0].set_title("Variación por eje (%)", fontsize=9)
+    etiquetas = ["Alcantarillado (pp)", "Piso (pp)", "Ocupación (pers./cuarto)"]
+    for ax, col, titulo in zip(ejes[1:], INDICADORES, etiquetas):
+        seleccion = errores[errores.indicador == col]
+        ax.bar([f"Rango {k}" for k in seleccion.rango], seleccion.error_absoluto_medio, color="#126467", width=.55)
+        ax.set_title(titulo, fontsize=9)
+    for ax in ejes:
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#e3e6e5")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.tick_params(labelsize=8)
+    fig.text(.07, .055, "Izquierda: porcentaje de variación. Derecha: error absoluto medio en la escala original. "
+             "DAP, CSV 1909 de 2026, 22 comunas.", fontsize=8)
+    fig.savefig(destino)
+
+
 def analizar(matriz, salida):
     if not matriz.index.is_unique or not set(matriz.index).issubset(range(1, 23)):
         raise ValueError("Se requiere una fila por comuna urbana con código entre 1 y 22")
@@ -120,6 +143,7 @@ def analizar(matriz, salida):
         ):
             tabla.to_csv(tmp / f"{nombre}.csv", index=False, float_format="%.8f", lineterminator="\n")
         figura_perfiles(x, coordenadas, tmp / "perfiles_comunales.png")
+        figura_reconstruccion(espectro, pd.DataFrame(errores), tmp / "espectro_y_error.png")
         for archivo in tmp.iterdir():
             archivo.replace(salida / archivo.name)
     return espectro

@@ -1,0 +1,44 @@
+{
+  "consulta": "2026-12-09",
+  "servicio": "https://ws-idesc.cali.gov.co/geoserver/dapm/ows",
+  "parametros_comunes": {
+    "version": "2.0.0",
+    "service": "WFS",
+    "request": "GetFeature"
+  },
+  "parametros_por_archivo": {
+    "predios.csv": {
+      "typeNames": "dapm:pdt_est_estrato_urbano_expansion",
+      "CQL_FILTER": "estusoprin='Habitacional' AND estidcomuna IN ('01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22')",
+      "outputFormat": "csv",
+      "count": 700000,
+      "sortBy": "estidpredi",
+      "propertyName": "estidpredi,estnpn,estidcomuna,estidestra,esttipestr,estestrati,estaties,estfecpub"
+    },
+    "comunas.json": {
+      "typeNames": "dapm:pdt_dpa_comunas",
+      "srsName": "EPSG:6249",
+      "outputFormat": "application/json"
+    }
+  },
+  "ficha_estratificacion": "https://mg-idesc.cali.gov.co/geonetwork/geonetwork/api/records/a350ccce-d204-4515-97e8-dbd91284cb3a",
+  "acuerdo_limites": "https://idesc.cali.gov.co/download/acuerdos/2026-06-26_acuerdo_0636_divipola.pdf",
+  "filas_segun_consulta_hits": 610370,
+  "fecha_publicacion_minima": "2023-04-27",
+  "fecha_publicacion_maxima": "2026-10-31",
+  "sha256_csv_descargado": "a35d1303fbf28c3b6d8c8f3caa3a326632bf14329775e2659f6759925c91dde6",
+  "sha256_csv_ordenado": "9b8f10289ad3834f9e79cacb7ec74dfa4aa1ac61e56d0cc008cc84c6e9354799",
+  "sha256_limites": "0879e9d73d109cf2077ab724906fc6cf11f7e4db0afd274b3da4ba267fd2c57f",
+  "precision_geometria_m": 0.1,
+  "deficit": {
+    "productor": "Observatorio de Vivienda y Hábitat de Santiago de Cali",
+    "documento": "Primer boletín técnico. Déficit habitacional Santiago de Cali",
+    "corte": "2024-11",
+    "consulta": "2026-12-09",
+    "pagina_oficial": "https://www.cali.gov.co/vivienda/publicaciones/141700/estudios-investigaciones-y-otras-publicaciones/",
+    "copia_consultada": "https://fr.scribd.com/document/1052200146/Primer-boletin-tecnico-del-Observatorio-de-Vivienda-y-Habitat",
+    "localizador": "Sección 2.2, cuadro cuantitativo, pp. 17-18. Sección 2.3, cuadro cualitativo entre los gráficos 13 y 14, pp. 26-27. Ambos cuadros aparecen rotulados Tabla 5 en la copia.",
+    "metodo": "Transcripción de la columna final por territorio. Cabecera incluye comunas y área de expansión. Los cuadros reportan hogares afectados por condición, sin denominador comunal de hogares encuestados. La tabla 7 del anexo presenta hogares encuestados por barrio, sin una clave comunal en ese cuadro.",
+    "sha256_tabla_transcrita": "65a0c3d14c2ac9160bd395119e41f39e738acf3ecc45f43567ac314f73433123"
+  }
+}
