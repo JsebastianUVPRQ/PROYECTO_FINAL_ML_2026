@@ -1,0 +1,3 @@
+corte,estudio_amda,identificador,recurso,formato,conteos,balance
+2024-12,122,ASC-DAP-AESIV-2024,1836,edad_en_anios,../resultados/2024-12/conteos_comunales.csv,../resultados/2024-12/balance.json
+2026-05,132,ASC-DAP-AESIV-2026,1909,edad_quinquenal,../resultados/conteos_comunales.csv,../resultados/balance.json

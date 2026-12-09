@@ -2,11 +2,13 @@
 
 **Borrador de proyecto final | Programa de Física | Métodos de Machine Learning en Ciencias Naturales y Exactas**
 
-Estado de la propuesta al 9 de diciembre de 2026. Unidad territorial prevista: comunas urbanas de Santiago de Cali. El producto final de curso será un informe en LaTeX sustentado en los resultados del análisis.
+Desarrollo al 9 de diciembre de 2026 en la rama `proyecto_sisben`. El estudio compara las comunas urbanas de Santiago de Cali en los cortes disponibles del Sisbén IV. El producto final de curso será un informe en LaTeX sustentado en los resultados del análisis.
+
+**Seguimiento de la ejecución.** Se auditaron los cortes de diciembre de 2024 y mayo de 2026. Ambos cubren las 22 comunas. Están disponibles los conteos, la comparación temporal con una referencia de edad fija, los componentes principales y las distancias por corte. La estabilidad de los agrupamientos y el informe en LaTeX corresponden a las siguientes etapas. [Resultados y reproducción](README.md)
 
 ## Resumen
 
-¿Presentan las comunas con estructuras de edad parecidas las mismas combinaciones de escolaridad, actividad y acceso a servicios entre sus residentes registrados? A partir del archivo de mayo de 2026 del Sisbén IV se construirán indicadores por comuna. Se describirán primero en sus unidades originales y después mediante análisis de componentes principales (PCA) calculado por descomposición en valores singulares (SVD). Se contrastarán los perfiles con y sin ajuste por edad y se examinará si los grupos sugeridos por los datos resisten la exclusión de una comuna. El aporte al curso de Física consiste en interpretar el espectro de una matriz de observaciones, decidir cuántas dimensiones conservar y comprobar qué conclusiones dependen de cómo se midió la población.
+¿Presentan las comunas con estructuras de edad parecidas las mismas combinaciones de escolaridad, actividad y acceso a servicios entre sus residentes registrados? Se construyeron indicadores por comuna y por corte del Sisbén IV. Diciembre de 2024 y mayo de 2026 permiten un primer contraste temporal. Se describen las diferencias en puntos porcentuales y la estructura de cada corte mediante análisis de componentes principales (PCA) por descomposición en valores singulares (SVD). Se contrastarán los perfiles con y sin ajuste por edad y se examinará si los grupos sugeridos por los datos resisten la exclusión de una comuna. El aporte al curso de Física consiste en interpretar el espectro de una matriz de observaciones, decidir cuántas dimensiones conservar y comprobar qué conclusiones dependen de cómo se midió la población.
 
 **Palabras clave:** Sisbén IV, Cali, heterogeneidad territorial, estructura etaria, PCA, registro administrativo.
 
@@ -28,6 +30,7 @@ La composición por edades cambia la lectura de un porcentaje. Por ejemplo, dos 
 |---|---|
 | Delimitar la población incluida por territorio, edad y respuesta. | Balance de registros desde el archivo publicado hasta el denominador de cada indicador. |
 | Cuantificar el efecto de la composición por edad sobre educación y actividad. | Tasas por tramo, pesos comunes y desplazamiento en puntos porcentuales para cada comuna. |
+| Comparar educación, actividad y servicios a través del tiempo. | Diferencias por comuna y entre los conjuntos urbanos registrados en cada corte, con una referencia etaria fija. |
 | Identificar las dimensiones que resumen educación, actividad y acceso a servicios. | Espectros singulares, coeficientes y errores de reconstrucción para uno y dos componentes. |
 | Evaluar si la proximidad entre comunas se conserva al ajustar por edad. | Comparación de distancias, vecinos y estabilidad de las particiones sobre las mismas unidades. |
 
@@ -39,7 +42,8 @@ La distribución de grupos Sisbén A–D se describirá como información admini
 
 | Fuente | Qué aporta al proyecto |
 |---|---|
-| [DAP de Cali, ficha del estudio Sisbén IV de 2026](https://planestadistico.cali.gov.co/amda/index.php/catalog/132) y [diccionario del archivo](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/data-dictionary) | La ficha consigna el periodo de referencia del 1 de enero al 31 de mayo de 2026. El diccionario describe el archivo `Sisben_2026_Mayo_anonimo2.sav` como 2025–2026, con 1.214.135 registros y 163 variables. Son metadatos del archivo completo. El número de personas urbanas elegibles se establecerá al auditarlo. |
+| [DAP de Cali, estudio de 2024](https://planestadistico.cali.gov.co/amda/index.php/catalog/122) y [DDI](https://planestadistico.cali.gov.co/amda/index.php/metadata/export/122/ddi) | El archivo de diciembre de 2024 contiene 1.178.807 registros personales. La edad en años cumplidos se recodifica en los mismos tramos que el archivo de 2026. |
+| [DAP de Cali, ficha del estudio Sisbén IV de 2026](https://planestadistico.cali.gov.co/amda/index.php/catalog/132) y [diccionario del archivo](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/data-dictionary) | La ficha consigna el periodo de referencia del 1 de enero al 31 de mayo de 2026. El diccionario describe el archivo `Sisben_2026_Mayo_anonimo2.sav` como 2025–2026, con 1.214.135 registros y 163 variables. El CSV de distribución contiene 1.220.843 filas, 124 columnas y 1.172.638 registros urbanos asignables. Los denominadores se calculan sobre el CSV identificado por su huella. |
 | [DAP, diccionario de variables en formato DDI](https://planestadistico.cali.gov.co/amda/index.php/metadata/export/132/ddi) y [material de documentación](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/related-materials) | Identifican campos de comuna, clase geográfica, edad, educación, actividad, servicios y clasificación. El cuestionario y el diccionario servirán para traducir códigos, saltos y universos a reglas observables. |
 | [Planeación Distrital de Cali, clasificación del Sisbén IV](https://www.cali.gov.co/planeacion/publicaciones/142070/clasificacion-sisben/) | Los grupos A, B, C y D y sus subgrupos clasifican administrativamente a los hogares. Se describirá la distribución entre personas registradas o entre hogares únicos según el denominador disponible. |
 | [DANE, resultados de pobreza monetaria 2025](https://www.dane.gov.co/files/operaciones/PM/cp-PM-2025.pdf#page=5) y [ficha metodológica](https://microdatos.dane.gov.co/index.php/catalog/908) | En el gráfico de 23 ciudades, Cali registra 23,6 % en 2024 y 19,7 % en 2025. Se citarán el dominio rotulado, el año y la unidad (personas). Una cifra de ciudad compartida por todas las comunas no permite estimar su asociación territorial con los perfiles. |
@@ -47,12 +51,12 @@ La distribución de grupos Sisbén A–D se describirá como información admini
 
 ## Viabilidad e indicadores
 
-El primer producto será un balance desde el total de filas hasta cada denominador analítico. Se confirmará la unidad de observación, la correspondencia entre `cod_clase` y `cod_comuna` y el porcentaje de registros asignables. Se distinguirán población urbana con comuna válida, rural, códigos ambiguos y faltantes. Se examinarán las distribuciones por edad y las tasas de falta de respuesta por comuna. Si la base de personas resulta inaccesible, se buscarán tabulados oficiales por comuna con numeradores y denominadores. Sin tabulados por edad podrá ejecutarse solo la comparación cruda. Si tampoco hay datos territoriales comparables, se documentará el límite y se suspenderá el ajuste de perfiles.
+El balance por corte distingue la población urbana con comuna válida, los registros rurales y las geografías inconsistentes o faltantes. Las distribuciones por edad y las respuestas no interpretables se auditan antes de construir cada denominador. El barrido de 2019 figura en el inventario de fuentes. Su incorporación requiere acceso al archivo y evaluación de su cobertura territorial. [Cobertura observada](resultados/historico/cobertura.csv) · [Catálogo del barrido de 2019](https://planestadistico.cali.gov.co/amda/index.php/catalog/110)
 
 | Dimensión | Observable propuesto y denominador |
 |---|---|
 | Educación | Porcentaje de personas registradas de 25 años o más que completaron la educación media o alcanzaron un nivel superior. Se comprobará la correspondencia entre `niv_educativo` y `grado_alcanzado`. El denominador comprenderá las personas de esa edad con respuesta interpretable. |
-| Actividad | Porcentaje de personas registradas de 18 años o más cuya actividad principal del mes fue trabajar, según `tip_actividad_mes`. Denominador: personas de esas edades con respuesta válida. El nombre del indicador conservará la pregunta y el periodo del registro. |
+| Actividad | Porcentaje de personas registradas de 20 años o más cuya actividad principal del mes fue trabajar, según `tip_actividad_mes`. Denominador: personas de esas edades con respuesta válida. El nombre del indicador conservará la pregunta y el periodo del registro. |
 | Condiciones de vida | Porcentaje de personas registradas que residen en hogares con conexión a internet (`ind_tiene_internet`) y porcentaje que reside en viviendas con acueducto (`ind_tiene_acueducto`). Cada porcentaje usará personas con información válida para el servicio respectivo. |
 | Demografía y clasificación | Porcentaje de personas registradas de 65 años o más y distribución de personas por grupos A–D con clasificación válida. Se utilizarán para describir la población y leer los perfiles. Mantener los grupos fuera del PCA evita que la interpretación reproduzca por construcción una clasificación relacionada con los insumos. |
 
@@ -64,14 +68,14 @@ Cada tabla de agregados tendrá una fila por comuna, indicador y tramo de edad c
 
 ## Método, sensibilidad y criterios de interpretación
 
-Para cada indicador $j$ de la comuna $c$, la proporción observada será $p_{cj}=a_{cj}/n_{cj}$, con numerador y denominador publicados junto al porcentaje. Para educación y actividad se repetirá el cálculo dentro de tramos de edad con soporte común. Para actividad se proponen 18–24, 25–44, 45–64 y 65 o más. Para educación se emplearán los tres tramos a partir de los 25 años. La tasa estandarizada será
+Para cada indicador $j$ de la comuna $c$, la proporción observada será $p_{cj}=a_{cj}/n_{cj}$, con numerador y denominador publicados junto al porcentaje. Para educación y actividad se repetirá el cálculo dentro de tramos de edad con soporte común. Para actividad se utilizan 20–24, 25–44, 45–64 y 65 o más. Para educación se emplearán los tres tramos a partir de los 25 años. La tasa estandarizada será
 
 $$
 p_{cj}^{\mathrm{est}}=\sum_g w_{gj}\,p_{cgj},
 \qquad \sum_g w_{gj}=1.
 $$
 
-Los pesos $w_{gj}$ serán las proporciones de edad de la población registrada elegible con respuesta válida para ese indicador, agrupada sobre las comunas comparadas. Cada comuna recibirá los mismos pesos. Una celda sin denominador impide estimar su tasa. Se combinarán tramos contiguos de manera uniforme si tiene sentido sustantivo o se declarará la comparación no estimable. Se mostrará en puntos porcentuales cuánto cambia cada indicador al estandarizarlo.
+Los pesos $w_{gj}$ se calculan en el corte de diciembre de 2024 a partir de las respuestas válidas para ese indicador, agrupadas sobre las 22 comunas. Se aplican los mismos pesos a todas las comunas y cortes. Las diferencias temporales se expresan como la tasa del corte posterior menos la del anterior en puntos porcentuales. Una celda sin denominador impide estimar su tasa. Se combinarán tramos contiguos de manera uniforme si tiene sentido sustantivo o se declarará la comparación no estimable. Se mostrará en puntos porcentuales cuánto cambia cada indicador al estandarizarlo.
 
 Un ejemplo aritmético permite anticipar la lectura de la figura. Supóngase que en dos comunas hipotéticas la proporción que declaró trabajar es 80 % en un tramo y 40 % en otro. Si el primer tramo representa el 60 % de los adultos en una comuna y el 40 % en la otra, las proporciones crudas serán 64 % y 56 %. Al asignar un peso de 50 % a cada tramo, ambas pasan a 60 %. En los datos reales podrán cambiar tanto los pesos como las tasas dentro de cada tramo. Se reportarán el signo y la magnitud de cada cambio, la mediana de los cambios absolutos y las comunas cuya posición relativa cambie.
 
@@ -121,5 +125,5 @@ La prueba de reproducción del artículo consistirá en reconstruir una tasa cru
 ## Anexo de revisión del borrador
 
 - Se sustituyó la asociación propuesta con la tasa de pobreza de ciudad por una pregunta comprobable sobre heterogeneidad y composición etaria. La muestra municipal atribuida al DANE en el borrador no es necesaria para este diseño.
-- Se cotejaron en el catálogo el tamaño declarado del archivo y la presencia de geografía. Quedan para la ejecución la validez de códigos, la cobertura real, los identificadores utilizables y la proporción de respuestas interpretables.
-- La propuesta trata mayo de 2026 como un corte. Los cambios individuales o la movilidad entre grupos requerirían seguimiento longitudinal.
+- Se contrastaron los catálogos con la estructura, la cobertura y las respuestas observadas de los archivos de 2024 y 2026. La auditoría conserva la huella de cada descarga y el balance territorial.
+- Los resultados describen dos poblaciones registradas en fechas distintas. Los cambios individuales o la movilidad entre grupos requerirían seguimiento longitudinal. El umbral de actividad pasó de los 18 años propuestos inicialmente a 20 porque el intervalo de 15 a 19 años del archivo de 2026 impide identificar a quienes ya cumplieron 18.

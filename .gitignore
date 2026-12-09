@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+datos_locales/
+salidas_locales/
+Sisben_2026_anonimizada.csv
+Sisben_anonimizada_2024.zip
+sisben_4_anonimo_2024dic.csv
+*.sav
+*.zsav
