@@ -1,0 +1,13 @@
+{
+  "recurso": 1909,
+  "archivo": "Sisben_2026_anonimizada.csv",
+  "formato": "CSV",
+  "anio_catalogo": 2026,
+  "corte": null,
+  "consulta": "2026-12-09",
+  "sha256": "c5780ba8e4b5b655e267df335e8fbd9b6b8802cc391b15b392642705d11b4754",
+  "columnas_archivo": 124,
+  "catalogo": 132,
+  "unidad": "registro del CSV",
+  "registros": 1220843
+}

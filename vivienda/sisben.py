@@ -1,4 +1,4 @@
-"""Agregación por registro del SAV local del catálogo 132, corte de mayo de 2026."""
+"""Indicadores de vivienda por registro urbano del catálogo 132 de Cali."""
 
 import argparse
 import hashlib
@@ -11,6 +11,9 @@ import pyreadstat
 
 from .auditoria import COMUNAS, VARIABLES, auditar_diccionario, escribir_csv
 from .fuentes import preparar_archivos
+
+
+CSV_1909_SHA256 = "c5780ba8e4b5b655e267df335e8fbd9b6b8802cc391b15b392642705d11b4754"
 
 
 def agregar(datos, limites):
@@ -60,26 +63,49 @@ def agregar(datos, limites):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("sav", type=Path, help="Archivo SAV extraído localmente del corte de mayo de 2026")
+    parser.add_argument("archivo", type=Path, help="CSV oficial del recurso 1909 o SAV de mayo de 2026")
     parser.add_argument("--cache", type=Path, default=Path("datos/local/fuentes_publicas"))
-    parser.add_argument("--salida", type=Path, default=Path("resultados/sisben"))
+    parser.add_argument("--salida", type=Path)
     args = parser.parse_args(argv)
     preparar_archivos(args.cache, ("sisben_mayo_2026.xml", "diccionario_sisben_2026.xlsx"))
     diccionario, frecuencias = auditar_diccionario(args.cache)
-    datos, _ = pyreadstat.read_sav(args.sav, usecols=list(VARIABLES), apply_value_formats=False)
+    with args.archivo.open("rb") as fuente:
+        huella = hashlib.file_digest(fuente, "sha256").hexdigest()
+    es_csv = args.archivo.suffix.lower() == ".csv"
+    if es_csv:
+        if huella != CSV_1909_SHA256:
+            raise ValueError("El CSV difiere de la versión auditada del recurso 1909")
+        datos = pd.read_csv(args.archivo, sep=";", encoding="utf-8-sig", usecols=list(VARIABLES))
+        total = 1_220_843
+        ficha = {"recurso": 1909, "archivo": "Sisben_2026_anonimizada.csv", "formato": "CSV",
+                 "anio_catalogo": 2026, "corte": None, "consulta": "2026-12-09", "sha256": huella,
+                 "columnas_archivo": len(pd.read_csv(args.archivo, sep=";", nrows=0).columns)}
+    else:
+        datos, _ = pyreadstat.read_sav(args.archivo, usecols=list(VARIABLES), apply_value_formats=False)
+        total = diccionario[0]["registros_corte"]
+        ficha = {"formato": "SAV", "corte": "2026-05", "sha256_sav": huella}
     faltan = set(VARIABLES) - set(datos)
-    if faltan or len(datos) != diccionario[0]["registros_corte"]:
-        raise ValueError(f"El esquema o el total de filas difiere del DDI. Variables ausentes: {sorted(faltan)}")
-    # El DDI publica frecuencias de archivo completo, antes de excluir zonas rurales.
+    if faltan or len(datos) != total:
+        raise ValueError(f"El esquema o el total de filas difiere de la fuente. Variables ausentes: {sorted(faltan)}")
+    conciliacion = []
     for variable, grupo in pd.DataFrame(frecuencias).groupby("variable"):
         observado = datos[variable].value_counts().to_dict()
         esperado = dict(zip(grupo.codigo, grupo.registros))
-        if observado != esperado:
+        if not es_csv and observado != esperado:
             raise ValueError(f"Las frecuencias de {variable} difieren del corte documentado")
+        for codigo in sorted(observado.keys() | esperado.keys()):
+            publicado = esperado.get(codigo, 0)
+            leido = observado.get(codigo, 0)
+            conciliacion.append({"variable": variable, "codigo": codigo, "suma_csv": leido,
+                                 "suma_ddi_mayo": publicado, "diferencia": leido - publicado})
     limites = {d["variable"]: float(d["max_observado"]) for d in diccionario}
+    if es_csv:
+        # Los máximos del SAV describen otra versión del archivo.
+        limites = datos[["num_personas_hogar", "num_cuartos_dormir"]].max().to_dict()
     matriz, balance = agregar(datos, limites)
-    with args.sav.open("rb") as fuente:
-        huella = hashlib.file_digest(fuente, "sha256").hexdigest()
+    if sum(balance.values()) != len(datos) or matriz.registros_urbanos.sum() != balance["urbano"]:
+        raise ValueError("El balance geográfico difiere del número de registros")
+    args.salida = args.salida or Path("resultados/vivienda" if es_csv else "resultados/sisben")
     args.salida.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.salida) as carpeta:
         temporal = Path(carpeta)
@@ -87,8 +113,9 @@ def main(argv=None):
         escribir_csv(temporal / "balance_territorial.csv", [
             {"ubicacion": grupo, "registros": n} for grupo, n in balance.items()
         ])
-        ficha = {"catalogo": 132, "corte": "2026-05", "unidad": "registro del SAV",
-                 "sha256_sav": huella, "registros": len(datos)}
+        if es_csv:
+            escribir_csv(temporal / "comparacion_csv_ddi.csv", conciliacion)
+        ficha.update({"catalogo": 132, "unidad": "registro del " + ficha["formato"], "registros": len(datos)})
         (temporal / "fuente.json").write_text(json.dumps(ficha, indent=2) + "\n", encoding="utf-8")
         for archivo in temporal.iterdir():
             archivo.replace(args.salida / archivo.name)
