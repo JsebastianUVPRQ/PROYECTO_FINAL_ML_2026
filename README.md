@@ -1,8 +1,18 @@
 # Vivienda y estratificación en las comunas de Cali
 
-Esta rama estudia cuánto de la variación en saneamiento, materiales del piso y ocupación de la vivienda puede describirse con pocas dimensiones. La primera entrega audita las fuentes y reproduce la serie municipal del precio de la vivienda nueva. Los objetivos y el método de análisis están en el [protocolo académico](PROYECTO_VIVIENDA.md).
+La rama `proyecto_vivienda` estudia las condiciones habitacionales de las 22 comunas urbanas de Cali. Las mediciones de saneamiento, materiales del piso y ocupación provienen del catálogo 132 del DAP. La serie municipal del DANE describe el contexto de precios. Los objetivos y el método están en el [protocolo de Vivienda](PROYECTO_VIVIENDA.md).
 
-## Primeros resultados
+## Perfiles comunales de vivienda
+
+El CSV anonimizado del catálogo 2026 contiene 1.220.843 registros. De ellos, 1.172.638 cumplen los criterios urbanos y 48.205 corresponden a zona rural. Las 22 comunas tienen observaciones válidas en las tres dimensiones. Entre los registros urbanos, 65.403 corresponden a viviendas sin alcantarillado y 15.410 a viviendas con piso de tierra o arena. La ocupación se pudo calcular en 1.146.138 registros. Las frecuencias ponderan cada registro una vez. [Matriz con numeradores y denominadores](resultados/vivienda/matriz_comunal.csv) · [Balance territorial](resultados/vivienda/balance_territorial.csv)
+
+Al dar igual peso a cada comuna y estandarizar los tres indicadores, el primer componente conserva el **65,11 %** de la variación y los dos primeros conservan el **93,67 %**. En el primer eje predominan el saneamiento y los pisos. En el segundo, la ocupación tiene un coeficiente de 0,91. Incluir ese eje reduce el error absoluto medio de reconstrucción de la ocupación de 0,125 a 0,011 personas con documento por cuarto. [Espectro](resultados/vivienda/perfiles/espectro.csv) · [Coeficientes](resultados/vivienda/perfiles/coeficientes.csv) · [Errores por indicador](resultados/vivienda/perfiles/reconstruccion.csv)
+
+Las comunas 19 y 22 ilustran lo que aporta la ocupación. En los registros de ambas comunas, el porcentaje sin alcantarillado es semejante (17,00 % y 18,23 %). La mediana de personas con documento por cuarto es 2,0 en la comuna 19 y 1,5 en la 22. La partición de Ward en cuatro grupos alcanza una silueta de 0,56, con un grupo de una sola comuna. Al retirar un indicador, el índice de Rand ajustado de esa partición varía entre 0,33 y 0,67. Por esa sensibilidad se presentan los perfiles en sus unidades originales. [Estabilidad de las particiones](resultados/vivienda/perfiles/estabilidad_ward.csv)
+
+![Saneamiento, pisos y ocupación por comuna](resultados/vivienda/perfiles/perfiles_comunales.png)
+
+## Auditoría del DDI de mayo, estratificación histórica y precios
 
 | Medición | Resultado | Alcance |
 |---|---|---|
@@ -39,19 +49,27 @@ El comando descarga los diez insumos públicos en `datos/local/fuentes_publicas/
 | [IDESC, división político-administrativa urbana](https://idesc.cali.gov.co/download/mapas_div_administrativas/div_pol_urbana.pdf), mapa fechado 7/10/2026 | PDF público de referencia, escala 1:25.000. | Identifica las comunas 01 a 22. Queda por verificar una capa vectorial con versión y límites compatibles con el corte. |
 | [Observatorio de Vivienda y Hábitat, boletín técnico n.º 1](https://www.cali.gov.co/vivienda/publicaciones/141700/estudios-investigaciones-y-otras-publicaciones/) | La Secretaría lista el boletín sobre déficit habitacional. | Pendiente de cotejar el cuadro, el año de referencia y la población elegible. El contraste de déficit requiere esos datos. |
 
-**Decisión.** Las fuentes abiertas revisadas permiten describir el archivo del Sisbén en su conjunto. Para estimar perfiles habitacionales y ajustar el PCA se necesitan observaciones conjuntas por comuna o tabulados oficiales equivalentes. La cobertura del Sisbén por comuna sigue pendiente. También debe verificarse la unidad de fila para interpretar las mediciones como exposición personal o identificar inequívocamente los hogares para ponderarlos una vez por hogar.
+**Versión utilizada para los perfiles.** El AMDA distribuye el recurso 1909 como CSV de 1.220.843 filas y 124 columnas. El DDI describe un SAV de mayo con 1.214.135 filas y 163 variables. Se verificaron el esquema de vivienda, los códigos y la huella del CSV. La comparación de frecuencias registra la diferencia entre versiones. El mes exacto del CSV y una clave que permita contar hogares únicos siguen sin confirmar. La comparación por estrato contemporáneo requiere un corte y una unidad territorial comparables. [Ficha del CSV](resultados/vivienda/fuente.json) · [Comparación por categoría](resultados/vivienda/comparacion_csv_ddi.csv) · [Acceso oficial](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/get-microdata)
 
-## Construir la matriz con el SAV oficial
+## Reproducir la matriz y los perfiles de Vivienda
 
-Con una copia autorizada de `Sisben_2026_Mayo_anonimo2.sav` en `datos/local/`, el siguiente comando verifica el DDI y el diccionario, lee ocho columnas del SAV y escribe resultados agregados.
+Desde un clon de esta rama se puede regenerar el análisis con la matriz agregada incluida.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-sisben.txt
-.\.venv\Scripts\python.exe -m vivienda.sisben datos/local/Sisben_2026_Mayo_anonimo2.sav
+.\.venv\Scripts\python.exe -m pip install -r requirements-perfiles.txt
+.\.venv\Scripts\python.exe -m vivienda.perfiles
+```
+
+Para regenerar también la matriz, coloque el CSV autorizado del recurso 1909 en `datos/local/`. El agregador verifica la versión, lee ocho campos y escribe los resultados en `resultados/vivienda/`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-sisben.txt -r requirements-perfiles.txt
+.\.venv\Scripts\python.exe -m vivienda.sisben datos/local/Sisben_2026_anonimizada.csv
+.\.venv\Scripts\python.exe -m vivienda.perfiles
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-El agregador contrasta el número de registros y las frecuencias de las categorías disponibles con el DDI. Produce `matriz_comunal.csv`, `balance_territorial.csv` y `fuente.json` en `resultados/sisben/`. Este último registra la huella del SAV. Las pruebas utilizan registros sintéticos y cubren la lectura de un SAV, el rechazo de un corte discrepante, respuestas inválidas, comunas sin observaciones, cuartos iguales a cero y ubicaciones contradictorias.
+El comando también admite el SAV de mayo descrito en el DDI. Para ese formato conserva la validación exacta de las frecuencias y su directorio original `resultados/sisben/`. El PCA usa la matriz comunal del CSV 1909 por defecto. Ward usa sus dos primeras coordenadas y recalcula la estandarización y la proyección al retirar cada comuna o indicador. Las comparaciones de particiones usan las comunas comunes.
 
 | Observable | Numerador o estadístico | Denominador y unidad |
 |---|---|---|

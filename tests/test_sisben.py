@@ -68,6 +68,17 @@ class AgregacionTest(unittest.TestCase):
                     main([str(sav), "--salida", str(base / "otro_corte")])
                 self.assertFalse((base / "otro_corte").exists())
 
+    @patch("vivienda.sisben.preparar_archivos")
+    def test_csv_ajeno_se_rechaza_antes_de_agregar(self, _preparar_archivos):
+        with TemporaryDirectory() as carpeta:
+            base = Path(carpeta)
+            archivo = base / "otra_version.csv"
+            archivo.write_text("cod_comuna\n1\n", encoding="utf-8")
+            with patch("vivienda.sisben.auditar_diccionario", return_value=([], [])):
+                with self.assertRaisesRegex(ValueError, "versión auditada"):
+                    main([str(archivo), "--salida", str(base / "salida")])
+            self.assertFalse((base / "salida").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
