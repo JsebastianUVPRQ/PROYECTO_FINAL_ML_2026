@@ -12,7 +12,7 @@ def main():
     raiz = Path(__file__).resolve().parents[1]
     informe = raiz / "informe"
     salidas = []
-    for modulo in ["vivienda.perfiles", "vivienda.contraste"]:
+    for modulo in ["vivienda.perfiles", "vivienda.contraste", "vivienda.periodos"]:
         proceso = subprocess.run([sys.executable, "-m", modulo], cwd=raiz, check=True,
                                  stdout=subprocess.PIPE, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         salidas.append(f"> python -m {modulo}\n{proceso.stdout.strip()}")
@@ -29,6 +29,18 @@ def main():
                   *(f"{v:.2f}".replace(".", ",") for v in medidas)]
         filas.append(" & ".join(campos) + r" \\")
     (informe / "cobertura.tex").write_bytes(("\n".join(filas) + "\n").encode())
+    historia = pd.read_csv(raiz / "resultados/publicos/historia_vivienda_distrital.csv")
+    filas = []
+    for (corte, instrumento), grupo in historia.groupby(["corte", "instrumento"], sort=True):
+        totales = grupo.registros_archivo.unique()
+        if len(totales) != 1 or not grupo.respuestas_validas.eq(totales[0]).all():
+            raise ValueError(f"La tabla necesita denominadores por indicador en {corte}")
+        pct = grupo.set_index("indicador").porcentaje
+        valores = [pct[k] for k in ["sin_alcantarillado", "sin_acueducto", "piso_tierra_arena"]]
+        campos = [corte, instrumento, f"{totales[0]:,}".replace(",", r"\,"),
+                  *(f"{v:.2f}".replace(".", ",") for v in valores)]
+        filas.append(" & ".join(campos) + r" \\")
+    (informe / "cortes.tex").write_bytes(("\n".join(filas) + "\n").encode())
     # Fecha de la consulta IDESC, fijada para compilar el mismo PDF en un clon limpio.
     subprocess.run(["tectonic", "vivienda.tex"], cwd=informe, check=True,
                    env={**os.environ, "SOURCE_DATE_EPOCH": "1796774400"})

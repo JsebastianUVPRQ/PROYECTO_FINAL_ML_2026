@@ -2,7 +2,7 @@
 
 **Borrador de proyecto final | Programa de Física | Métodos de Machine Learning en Ciencias Naturales y Exactas**
 
-Estado de la propuesta al 9 de diciembre de 2026. El informe de curso se redactará en LaTeX cuando se hayan obtenido los resultados.
+Protocolo actualizado el 9 de diciembre de 2026. El informe en LaTeX incorpora mediciones de vivienda de 2014 a 2026.
 
 La ejecución de esta propuesta está documentada en el [informe de Vivienda](informe/vivienda.pdf). El [README](README.md) contiene los datos agregados, las decisiones sobre los cortes y los comandos de reproducción.
 
@@ -27,6 +27,7 @@ El problema de aprendizaje consiste en representar cada comuna mediante pocas co
 | Objetivo específico | Evidencia que permitirá evaluarlo |
 |---|---|
 | Medir servicios, materiales y ocupación con una población de referencia explícita. | Matriz comunal con numeradores, denominadores, unidades y fracción de datos ausentes. |
+| Examinar cómo difieren los indicadores entre períodos. | Frecuencias distritales en siete cortes fechados y diferencias por comuna entre diciembre de 2024 y el archivo de 2026. |
 | Determinar qué dimensiones quedan representadas por uno y por dos componentes. | Espectro singular, coeficientes, errores de reconstrucción y dos perfiles interpretados en su escala original. |
 | Establecer dónde resulta insuficiente la composición por estratos. | Contraste de indicadores para comunas con proporciones de estrato similares y error de una regresión descriptiva de referencia. |
 | Examinar la relación con el déficit documentado y la estabilidad de eventuales grupos. | Tabla de incidencias o contribuciones según el denominador disponible, y sensibilidad por exclusión. |
@@ -39,7 +40,8 @@ El problema de aprendizaje consiste en representar cada comuna mediante pocas co
 
 | Insumo | Uso y comprobación antes del análisis |
 |---|---|
-| [DAP de Cali, Sisbén IV, catálogo 132](https://planestadistico.cali.gov.co/amda/index.php/catalog/132) | La ficha delimita enero–mayo de 2026. El [diccionario](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/data-dictionary) identifica un archivo de mayo con 1.214.135 registros y 163 variables, descrito como 2025–2026. Se estudiará un único corte. Comprobar unidad de fila, etiquetas, valores faltantes y cobertura de `cod_comuna`. |
+| DAP de Cali, archivos históricos del registro | Calcular por corte los porcentajes distritales de registros sin alcantarillado, sin acueducto y con piso de tierra o arena. Julio de 2014–2017 corresponde al instrumento III. Diciembre de 2019, diciembre de 2024 y mayo de 2026 corresponden al IV. [Metadatos y frecuencias por período](resultados/publicos/historia_vivienda_distrital.csv) |
+| DAP de Cali, archivos agregables por comuna | Reconstruir tres indicadores comunales en diciembre de 2024 (recurso 1836) y en la versión 2026 (recurso 1909, mes sin verificar). Estos archivos permiten contrastar la cobertura y repetir el PCA por período. [Catálogo 122](https://planestadistico.cali.gov.co/amda/index.php/catalog/122) · [Catálogo 132](https://planestadistico.cali.gov.co/amda/index.php/catalog/132) |
 | [Planeación Distrital, estratificación de Cali](https://www.cali.gov.co/planeacion/publicaciones/107322/estratificacion-socioeconomica-de-santiago-de-cali/) | Verificar año y unidad del cuadro o capa (predio, vivienda o lado de manzana). Conservar esa unidad en el nombre y en el denominador de la proporción. El estrato asociado al servicio de energía en Sisbén describe otra población. |
 | [Observatorio de Vivienda y Hábitat, boletín técnico n.º 1](https://www.cali.gov.co/vivienda/publicaciones/141700/estudios-investigaciones-y-otras-publicaciones/) | La Secretaría de Vivienda lista el boletín de déficit. Antes de transcribir un dato se anotarán cuadro, página, corte, hogares elegibles y tratamiento de comunas y corregimientos. Se contrastarán las definiciones con la [metodología de déficit del DANE](https://www.dane.gov.co/files/investigaciones/deficit-habitacional/deficit-hab-2020-nota-metodologica.pdf). |
 | [DANE, IPVN, III trimestre de 2026](https://www.dane.gov.co/files/operaciones/IPVN/bol-IPVN-IIItrim2026.pdf) | La tabla municipal permite distinguir Cali de «Cali AU», que también incluye Jamundí, Palmira y Yumbo. Se usará la serie municipal total desde 2025-I hasta 2026-III, manteniendo el mismo dominio y medida. El boletín expresa la base como IV trimestre de 2020 = 100. |
@@ -49,14 +51,14 @@ El problema de aprendizaje consiste en representar cada comuna mediante pocas co
 
 ## Construcción de los observables
 
-1. Seleccionar un corte por fuente y documentar la correspondencia de códigos. Mantener los corregimientos en el balance de exclusiones. La tabla para el análisis tendrá una fila por comuna y registrará el número de unidades válidas detrás de cada proporción.
+1. Incluir los períodos con fecha y definición verificables para cada indicador. Conservar la precisión temporal de cada archivo, la versión del instrumento y la correspondencia de códigos. Las matrices urbanas tendrán una fila por comuna y versión, con denominadores propios. Mantener los corregimientos en el balance geográfico.
 2. Para una carencia, calcular $p_c=100\,a_c/n_c$, donde $a_c$ cuenta unidades elegibles que presentan la condición y $n_c$ unidades elegibles con respuesta válida en la comuna $c$. Las ausencias de respuesta se contabilizarán aparte. Si una fila representa una persona, contar una vez por hogar o por vivienda requiere una clave comprobada en el corte. Dos hogares pueden compartir vivienda.
 3. Elegir un indicador por dimensión, según disponibilidad. Para servicios se considerará la falta de alcantarillado o acueducto. Para materiales, una categoría de piso con codificación documentada. Para densidad de ocupación, personas del hogar por cuarto usado para dormir, excluyendo respuestas inválidas y denominadores cero. Para estratificación, usar la proporción de unidades clasificadas en estratos 1 y 2. Registrar si alguna variable expresa exposición personal.
 4. Distinguir la **incidencia** del déficit en la comuna (hogares con déficit / hogares elegibles de esa comuna) de su **contribución** al total observado (hogares con déficit en la comuna / hogares con déficit en el conjunto). Un conteo alto puede deberse al tamaño. Reservar las etiquetas «déficit cuantitativo» y «déficit cualitativo» para tabulados con metodología documentada. Un indicador aislado de hacinamiento o servicios mide solo ese componente.
 
 La matriz principal reunirá tres dimensiones habitacionales si la auditoría permite medirlas bajo un mismo universo. El indicador de saneamiento será la falta de alcantarillado. El de materiales será la fracción con piso de tierra o arena, previa lectura de las etiquetas oficiales. Para la ocupación se calculará la mediana comunal de personas por cuarto destinado a dormir, informando el número de razones válidas y la dispersión intercuartílica. En la variante personal, cada residente aportará la razón de su hogar y la mediana se interpretará como experiencia del residente registrado. La fracción sin acueducto se reservará para una comprobación de sensibilidad. La proporción en estratos 1 y 2 se calculará en el tabulado distrital usando la unidad que este documente. Se mantendrá como referencia externa al cálculo de componentes. [Diccionario del Sisbén IV](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/data-dictionary) · [Catálogo distrital de estratificación](https://planestadistico.cali.gov.co/amda/index.php/catalog/61).
 
-Para cada fuente se congelará una única versión y se anotará el periodo al que corresponden las mediciones. La comparación principal usará la intersección de comunas con las tres dimensiones observadas. La tabla previa a esa selección mostrará también las comunas excluidas y el motivo. Las categorías ignoradas y «sin servicio» recibirán códigos distintos. Se contrastarán los totales agregados con los publicados para el mismo universo. Si las tasas de déficit proceden de un corte anterior, el informe conservará ese año junto al valor.
+Para cada archivo se conservará su huella y se anotará el período al que corresponden las mediciones. La comparación usará las comunas con las tres dimensiones observadas en ambas versiones. Se cotejarán los totales con el mismo universo publicado. Los cambios entre archivos describen sucesivas poblaciones registradas. Los intervalos sin mediciones quedarán vacíos y el cambio de instrumento se indicará en las comparaciones históricas. El déficit y los precios conservarán sus propios períodos y unidades.
 
 ## Método y evaluación
 

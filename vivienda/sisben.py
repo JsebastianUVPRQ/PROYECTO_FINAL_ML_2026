@@ -5,15 +5,19 @@ import hashlib
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 import pandas as pd
 import pyreadstat
 
 from .auditoria import COMUNAS, VARIABLES, auditar_diccionario, escribir_csv
-from .fuentes import preparar_archivos
+from .fuentes import AMDA, preparar_archivos
+from .historia import VARIABLES_HISTORICAS, serie_distrital
 
 
 CSV_1909_SHA256 = "c5780ba8e4b5b655e267df335e8fbd9b6b8802cc391b15b392642705d11b4754"
+ZIP_1836_SHA256 = "678ab3617a87bb2e0f04d797f277142a52aa031ecf1bf02e6c6a9290ed7452e0"
+CSV_1836 = "jupiter/sisben_4_anonimo_2024dic.csv"
 
 
 def agregar(datos, limites):
@@ -61,16 +65,58 @@ def agregar(datos, limites):
     return matriz, balance
 
 
+def leer_diciembre_2024(ruta, cache, huella):
+    if huella != ZIP_1836_SHA256:
+        raise ValueError("El ZIP difiere de la versión auditada del recurso 1836")
+    preparar_archivos(cache, ("sisben_2024.xml",))
+    with ZipFile(ruta) as comprimido, comprimido.open(CSV_1836) as archivo:
+        datos = pd.read_csv(archivo, usecols=list(VARIABLES))
+    indicadores = {nombre: (col, codigo) for nombre, _, col, codigo in VARIABLES_HISTORICAS}
+    for fila in serie_distrital(cache, cortes=[("2024-12", "IV", 122, "F2")]):
+        col, codigo = indicadores[fila["indicador"]]
+        if (len(datos) != fila["registros_archivo"] or datos[col].notna().sum() != fila["respuestas_validas"]
+                or datos[col].eq(codigo).sum() != fila["casos"]):
+            raise ValueError(f"Las frecuencias del ZIP difieren del DDI de diciembre para {col}")
+    ficha = {"catalogo": 122, "recurso": 1836, "formato": "CSV", "archivo": CSV_1836,
+             "corte": "2024-12", "sha256_zip": huella, "url": f"{AMDA}/catalog/122/get-microdata"}
+    return datos, ficha
+
+
+def guardar_matriz(datos, limites, ficha, salida, conciliacion=()):
+    matriz, balance = agregar(datos, limites)
+    if sum(balance.values()) != len(datos) or matriz.registros_urbanos.sum() != balance["urbano"]:
+        raise ValueError("El balance geográfico difiere del número de registros")
+    salida.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=salida) as carpeta:
+        temporal = Path(carpeta)
+        matriz.to_csv(temporal / "matriz_comunal.csv", float_format="%.6f", lineterminator="\n")
+        escribir_csv(temporal / "balance_territorial.csv", [
+            {"ubicacion": grupo, "registros": n} for grupo, n in balance.items()
+        ])
+        if conciliacion:
+            escribir_csv(temporal / "comparacion_csv_ddi.csv", conciliacion)
+        ficha.update({"unidad": "registro del " + ficha["formato"], "registros": len(datos)})
+        (temporal / "fuente.json").write_text(json.dumps(ficha, indent=2) + "\n", encoding="utf-8")
+        for archivo in temporal.iterdir():
+            archivo.replace(salida / archivo.name)
+    print(f"{balance['urbano']} registros urbanos. Matriz de 22 comunas en {salida}.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archivo", type=Path, help="CSV oficial del recurso 1909 o SAV de mayo de 2026")
+    parser.add_argument("archivo", type=Path, help="ZIP de 2024 (1836), CSV de 2026 (1909) o SAV de mayo de 2026")
     parser.add_argument("--cache", type=Path, default=Path("datos/local/fuentes_publicas"))
     parser.add_argument("--salida", type=Path)
     args = parser.parse_args(argv)
-    preparar_archivos(args.cache, ("sisben_mayo_2026.xml", "diccionario_sisben_2026.xlsx"))
-    diccionario, frecuencias = auditar_diccionario(args.cache)
     with args.archivo.open("rb") as fuente:
         huella = hashlib.file_digest(fuente, "sha256").hexdigest()
+    if args.archivo.suffix.lower() == ".zip":
+        datos, ficha = leer_diciembre_2024(args.archivo, args.cache, huella)
+        limites = datos[["num_personas_hogar", "num_cuartos_dormir"]].max().to_dict()
+        guardar_matriz(datos, limites, ficha, args.salida or Path("resultados/vivienda/2024-12"))
+        return
+    preparar_archivos(args.cache, ("sisben_mayo_2026.xml", "diccionario_sisben_2026.xlsx"))
+    diccionario, frecuencias = auditar_diccionario(args.cache)
     es_csv = args.archivo.suffix.lower() == ".csv"
     if es_csv:
         if huella != CSV_1909_SHA256:
@@ -102,24 +148,9 @@ def main(argv=None):
     if es_csv:
         # Los máximos del SAV describen otra versión del archivo.
         limites = datos[["num_personas_hogar", "num_cuartos_dormir"]].max().to_dict()
-    matriz, balance = agregar(datos, limites)
-    if sum(balance.values()) != len(datos) or matriz.registros_urbanos.sum() != balance["urbano"]:
-        raise ValueError("El balance geográfico difiere del número de registros")
-    args.salida = args.salida or Path("resultados/vivienda" if es_csv else "resultados/sisben")
-    args.salida.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=args.salida) as carpeta:
-        temporal = Path(carpeta)
-        matriz.to_csv(temporal / "matriz_comunal.csv", float_format="%.6f", lineterminator="\n")
-        escribir_csv(temporal / "balance_territorial.csv", [
-            {"ubicacion": grupo, "registros": n} for grupo, n in balance.items()
-        ])
-        if es_csv:
-            escribir_csv(temporal / "comparacion_csv_ddi.csv", conciliacion)
-        ficha.update({"catalogo": 132, "unidad": "registro del " + ficha["formato"], "registros": len(datos)})
-        (temporal / "fuente.json").write_text(json.dumps(ficha, indent=2) + "\n", encoding="utf-8")
-        for archivo in temporal.iterdir():
-            archivo.replace(args.salida / archivo.name)
-    print(f"{balance['urbano']} registros urbanos. Matriz de 22 comunas en {args.salida}.")
+    ficha["catalogo"] = 132
+    salida = args.salida or Path("resultados/vivienda" if es_csv else "resultados/sisben")
+    guardar_matriz(datos, limites, ficha, salida, conciliacion if es_csv else ())
 
 
 if __name__ == "__main__":

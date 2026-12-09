@@ -42,6 +42,17 @@ for anio, trimestre, _, _, huella in BOLETINES:
     nombre = f"bol-IPVN-{trimestre}trim{anio}.pdf"
     ARCHIVOS[nombre] = (f"{DANE}/{nombre}", huella)
 
+# Las bases de julio de 2014 y de 2015 comparten un DDI, con distintos fileDscr.
+DDI_HISTORICOS = {
+    46: ("sisben_2015.xml", "b1494bbe6368cec35ce962647d3af963020e48d196e2d6280bea9824ab75ca79"),
+    49: ("sisben_2016.xml", "f83b62090d06bcf0226ed04bd95a942b7b6a0e602442625271a4cbe376469c30"),
+    75: ("sisben_2017.xml", "2eed503feb40b6e1b307984677665356e86bdec9b60924bb324e2ac58af54e5f"),
+    110: ("sisben_2019.xml", "b89630ef65e8aeebe438fd8952ec26863fed679736cf8723341868e798d6c56b"),
+    122: ("sisben_2024.xml", "7cf24e0e49b3eb309d3462a40ada2dca5af7b51fc356e173a26575b092052d8c"),
+}
+for catalogo, (nombre, huella) in DDI_HISTORICOS.items():
+    ARCHIVOS[nombre] = (f"{AMDA}/metadata/export/{catalogo}/ddi", huella)
+
 
 def preparar_archivos(cache: Path, nombres=ARCHIVOS):
     """Reutiliza copias verificadas y sólo guarda descargas completas."""

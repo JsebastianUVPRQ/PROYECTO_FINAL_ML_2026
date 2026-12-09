@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from .auditoria import auditar_diccionario, auditar_estratos, escribir_csv
 from .fuentes import preparar_archivos
 from .ipvn import extraer_serie, graficar_serie
+from .historia import serie_distrital
 
 
 def main():
@@ -22,6 +23,7 @@ def main():
         for nombre, filas in (
             ("diccionario_sisben", diccionario), ("frecuencias_sisben", frecuencias),
             ("cobertura_comunas", cobertura), ("control_estratos", controles), ("ipvn_cali", serie),
+            ("historia_vivienda_distrital", serie_distrital(args.cache)),
         ):
             escribir_csv(temporal / f"{nombre}.csv", filas)
         graficar_serie(serie, temporal / "ipvn_cali.png")

@@ -9,3 +9,8 @@ indicador  n_comunas  mae_estrato  mae_media
 mediana_personas_doc_por_cuarto         22       0.1597     0.1838
           pct_piso_tierra_arena         22       0.9738     0.9621
          pct_sin_alcantarillado         22       5.8257     5.3884
+
+> python -m vivienda.periodos
+version  comunas  registros_urbanos  varianza_rango_1_pct  varianza_rango_2_pct
+dic_2024       22            1132598                 63.23                 93.80
+csv_2026       22            1172638                 65.11                 93.67

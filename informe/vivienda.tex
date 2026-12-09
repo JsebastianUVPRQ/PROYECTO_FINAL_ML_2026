@@ -20,7 +20,7 @@
 {\LARGE\bfseries Condiciones de vivienda y estratificación\\[3pt] en las comunas urbanas de Cali\par}
 \vspace{0.2cm}
 \seccion{Resumen}
-Se analizaron tres indicadores de vivienda en las 22 comunas urbanas de Cali. Un componente principal conservó el 65,11\,\% de la variación entre comunas y dos conservaron el 93,67\,\%. En las comunas 14 y 21, la totalidad de los predios clasificados correspondió a estratos 1 y 2. Sin embargo, el porcentaje de registros del Sisbén sin alcantarillado fue de 0,75\,\% y 6,97\,\%, respectivamente. Al predecir una comuna omitida, la composición predial redujo el error de ocupación y elevó ligeramente los errores de saneamiento y pisos respecto a la media de las demás comunas. Los resultados describen la población registrada y dependen de la cobertura de cada fuente.
+Se estudiaron siete cortes distritales de servicios y pisos entre 2014 y 2026, y se compararon tres indicadores habitacionales de las 22 comunas en dos archivos urbanos. Dos componentes principales conservaron el 93,80\,\% de la variación entre comunas en diciembre de 2024 y el 93,67\,\% en la versión de 2026. La proporción urbana de registros sin alcantarillado fue 5,24\,\% y 5,58\,\%, respectivamente, con aumentos en 12 comunas y descensos en 10. En 2026, las comunas 14 y 21 coincidieron en la proporción de predios clasificados en estratos 1 y 2 (100\,\%) y difirieron en 6,22 puntos porcentuales en registros sin alcantarillado. La interpretación depende de la cobertura de cada archivo.
 
 \seccion{Introducción}
 El estrato asignado para servicios públicos resume características del entorno construido. Dos comunas con igual composición de estratos pueden tener viviendas con materiales, servicios y ocupación diferentes. La pregunta del estudio es cuánto conservan uno y dos ejes de esas diferencias, y qué se puede anticipar con la sola proporción de predios en estratos 1 y 2. La unidad de comparación es la comuna. El precio de la vivienda nueva se estudia por trimestre en el municipio.
@@ -38,7 +38,35 @@ Ocupación & 1.146.138 razones & 1.172.638 registros\\\bottomrule
 Las dos proporciones cuentan registros con respuesta válida. Para la ocupación se calculó, en cada registro, el número de personas con documento válido en el hogar dividido por los cuartos usados para dormir. Se tomó la mediana por comuna. Se excluyeron 26.500 registros urbanos de ese cociente. Contar hogares únicos requeriría una clave validada.
 
 \newpage
-\seccion{Problema 1. Dimensiones del perfil habitacional}
+\seccion{Servicios y materiales en siete cortes del distrito}
+Los archivos del DAP permiten contar qué proporción de los registros de Cali corresponde a viviendas sin alcantarillado, sin acueducto o con piso de tierra o arena. El denominador incluye cabecera y zona rural. Se verificó para cada archivo que las frecuencias de las categorías sumaran las respuestas válidas de la variable. En estos tres indicadores la respuesta fue completa en todos los cortes \cite{historico,amda}.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+ & & & \multicolumn{3}{c}{Porcentaje de registros}\\
+\cmidrule(l){4-6}
+Corte & Instrumento & Registros & Sin alcantarillado & Sin acueducto & Piso de tierra o arena\\\midrule
+\filasexternas cortes.tex
+\bottomrule\end{tabular}\end{center}
+El barrido de diciembre de 2019 comprende 664.642 registros, cerca de la mitad de los incluidos en los archivos de 2017 y 2026. El instrumento y la composición del registro cambian. Por ello, la distancia entre porcentajes combina posibles diferencias habitacionales y de cobertura. Los meses entre observaciones carecen de medición en esta serie.
+
+\subsection*{Comparación de las 22 comunas en 2024 y 2026}
+El CSV comprimido del recurso 1836 identifica diciembre de 2024 en su nombre y coincide con el DDI de ese mes en el número de filas y los conteos de carencias. El recurso 1909 aporta una segunda observación comunal con precisión anual. Se aplicaron idénticas reglas para seleccionar cabecera, comuna 1 a 22 y corregimiento 0. En cada comuna se compararon los porcentajes con respuestas válidas y las medianas de ocupación. Los códigos comunales coinciden en ambos archivos. Las diferencias describen agregados de cada versión y pueden reflejar cambios de cobertura o de delimitación territorial.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Medida & Dic. de 2024 & Archivo de 2026\\\midrule
+Registros urbanos & 1.132.598 & 1.172.638\\
+Registros sin alcantarillado (\%) & 5,24 & 5,58\\
+Registros con piso de tierra o arena (\%) & 1,35 & 1,31\\
+Registros con razón de ocupación válida & 1.105.951 & 1.146.138\\
+Varianza explicada por un componente (\%) & 63,23 & 65,11\\
+Varianza explicada por dos componentes (\%) & 93,80 & 93,67\\\bottomrule
+\end{tabular}\end{center}
+Los porcentajes urbanos ponderan cada respuesta válida. Para los componentes, se ajustó el mismo modelo por separado en cada período y se dio el mismo peso a cada comuna. La mayor diferencia positiva en registros sin alcantarillado se observó en la comuna 20 (+1,73 puntos porcentuales) y la mayor negativa en la 19 ($-$1,16). La ocupación mediana coincidió en 20 comunas, aumentó en 0,25 personas por cuarto en la 7 y disminuyó en 0,20 en la 10.
+
+\newpage
+\seccion{Problema 1. Dimensiones del perfil habitacional en 2026}
 Para las 22 filas se centró cada indicador y se dividió por su desviación estándar muestral entre comunas. Cada comuna aportó el mismo peso. Si \(Z=U\Sigma V^{\mathsf T}\), las coordenadas son \(U\Sigma\) y las columnas de \(V\) indican la dirección de cada eje. La fracción conservada en rango \(k\) es \(\sum_{j=1}^{k}\sigma_j^2/\sum_j \sigma_j^2\). Para calcular errores se invirtió la estandarización y se promedió, por indicador, la diferencia absoluta entre el valor observado y el reconstruido \cite{pca}.
 
 \figura{1}{../resultados/vivienda/perfiles/espectro_y_error.png}

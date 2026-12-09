@@ -1,8 +1,16 @@
 # Vivienda y estratificación en las comunas de Cali
 
-La rama `proyecto_vivienda` estudia las condiciones habitacionales de las 22 comunas urbanas de Cali. Las mediciones de saneamiento, materiales del piso y ocupación provienen del catálogo 132 del DAP. La serie municipal del DANE describe el contexto de precios. Los objetivos y el método están en el [protocolo de Vivienda](PROYECTO_VIVIENDA.md).
+La rama `proyecto_vivienda` estudia cómo varían las condiciones habitacionales de Cali entre comunas y entre períodos. Incluye siete observaciones distritales de servicios y pisos entre 2014 y 2026, dos matrices de las 22 comunas y siete trimestres de precios de vivienda nueva. Los objetivos y el método están en el [protocolo de Vivienda](PROYECTO_VIVIENDA.md).
 
 El [informe de Vivienda en PDF](informe/vivienda.pdf) y su [fuente LaTeX](informe/vivienda.tex) reúnen métodos, resultados, bibliografía y anexos de control.
+
+## Vivienda entre 2014 y 2026
+
+Los archivos distritales incluyen zonas urbanas y rurales. El registro sin alcantarillado alcanzó el 4,99 % en julio de 2014 y el 5,42 % en julio de 2017 bajo el instrumento III. Con el instrumento IV, las proporciones fueron 3,56 % en el barrido de diciembre de 2019, 7,60 % en diciembre de 2024 y 7,93 % en mayo de 2026. La cobertura pasó de 664.642 registros en el barrido de 2019 a 1.214.135 en mayo de 2026. Cada porcentaje describe a quienes figuran en ese archivo. La tabla incluye casos, respuestas válidas y la variable de origen para cada medición. [Siete cortes distritales](resultados/publicos/historia_vivienda_distrital.csv)
+
+Para las 22 comunas se aplicaron las mismas reglas de ubicación, servicios, pisos y ocupación a dos archivos. En diciembre de 2024 calificaron 1.132.598 registros urbanos y en la versión 2026 calificaron 1.172.638. En el conjunto urbano, el porcentaje sin alcantarillado fue 5,24 % y 5,58 %, respectivamente. En 12 comunas aumentó y en 10 disminuyó. La comuna 20 registró una diferencia de +1,73 puntos porcentuales y la 19 de −1,16. El PCA se ajustó por separado en cada período, dando igual peso a las comunas. Dos componentes retuvieron el 93,80 % de la variación en 2024 y el 93,67 % en 2026. [Matriz de diciembre de 2024](resultados/vivienda/2024-12/matriz_comunal.csv) · [Diferencias y denominadores por comuna](resultados/vivienda/periodos/diferencias_comunales.csv) · [Varianza por período](resultados/vivienda/periodos/varianza_por_version.csv)
+
+El ZIP 1836 contiene un CSV cuyo nombre identifica diciembre de 2024. Sus 1.178.807 filas y las frecuencias de carencias concuerdan con el diccionario de diciembre. La descripción de descarga también menciona 2019 y un conteo distinto. La identificación utilizada se apoya en la coincidencia del archivo y el DDI. El CSV 1909 se identifica por año de catálogo y huella. El dato distrital de mayo de 2026 procede del SAV documentado. Los meses intermedios carecen de observación en estas tablas. [Recurso de 2024](https://planestadistico.cali.gov.co/amda/index.php/catalog/122/get-microdata) · [DDI de diciembre](https://planestadistico.cali.gov.co/amda/index.php/metadata/export/122/ddi) · [Diccionario de las variables del instrumento IV](https://planestadistico.cali.gov.co/amda/index.php/catalog/122/download/1797)
 
 ## Qué explica la composición predial
 
@@ -46,7 +54,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m vivienda
 ```
 
-El comando descarga los diez insumos públicos en `datos/local/fuentes_publicas/`, comprueba sus huellas SHA-256 y regenera las tablas y la figura en `resultados/publicos/`. Con esa caché completa puede repetirse sin conexión. Las opciones `--cache` y `--salida` permiten cambiar los directorios. Las versiones de los archivos, sus enlaces y sus huellas están en el [registro de fuentes](vivienda/fuentes.py).
+El comando descarga los quince insumos públicos en `datos/local/fuentes_publicas/`, comprueba sus huellas SHA-256 y regenera las tablas y la figura en `resultados/publicos/`. Con esa caché completa puede repetirse sin conexión. Las opciones `--cache` y `--salida` permiten cambiar los directorios. Las versiones de los archivos, sus enlaces y sus huellas están en el [registro de fuentes](vivienda/fuentes.py).
 
 ## Fuentes y decisión de viabilidad al 9 de diciembre de 2026
 
@@ -73,7 +81,7 @@ python -m venv .venv
 
 El resultado queda en [informe/vivienda.pdf](informe/vivienda.pdf). Para regenerar también el IPVN desde los boletines ejecute `python -m vivienda` con el intérprete del entorno. Para reconstruir el cuadro predial y la geometría desde el WFS público ejecute `python -m vivienda.idesc`. Este último verifica las huellas de la versión consultada. Si el servicio cambia, la copia agregada incluida permite reproducir el estudio original.
 
-En un clon limpio del commit `6630263` de `proyecto_vivienda`, Python 3.12 y Tectonic 0.17 regeneraron las tablas, las figuras y el PDF sin diferencias en Git. Pasaron cinco pruebas. El SHA-256 del PDF comprobado es `ce6009ecc40cc937531c69ec5e20e1956f9e38522a486608680719b2d7f925e6`.
+El informe regenera la comparación temporal desde las dos matrices urbanas y la tabla distrital agregada. Para reproducir únicamente las diferencias y los espectros de 2024 y 2026 ejecute `python -m vivienda.periodos`.
 
 | Resultado en el informe | Entrada utilizada | Código |
 |---|---|---|
@@ -91,11 +99,13 @@ Desde un clon de esta rama se puede regenerar el análisis con la matriz agregad
 .\.venv\Scripts\python.exe -m vivienda.perfiles
 ```
 
-Para regenerar también la matriz, coloque el CSV autorizado del recurso 1909 en `datos/local/`. El agregador verifica la versión, lee ocho campos y escribe los resultados en `resultados/vivienda/`.
+Para reconstruir ambas matrices, coloque el ZIP original del recurso 1836 y el CSV del recurso 1909 en `datos/local/` tras obtenerlos del AMDA. El agregador comprueba sus huellas y lee ocho campos de cada archivo. La matriz de diciembre queda en `resultados/vivienda/2024-12/` y la de 2026 en `resultados/vivienda/`. [Acceso a 2024](https://planestadistico.cali.gov.co/amda/index.php/catalog/122/get-microdata) · [Acceso a 2026](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/get-microdata)
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-sisben.txt -r requirements-perfiles.txt
 .\.venv\Scripts\python.exe -m vivienda.sisben datos/local/Sisben_2026_anonimizada.csv
+.\.venv\Scripts\python.exe -m vivienda.sisben datos/local/Sisben_anonimizada_2024.zip
+.\.venv\Scripts\python.exe -m vivienda.periodos
 .\.venv\Scripts\python.exe -m vivienda.perfiles
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```

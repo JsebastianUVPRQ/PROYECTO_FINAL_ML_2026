@@ -1,0 +1,11 @@
+{
+  "catalogo": 122,
+  "recurso": 1836,
+  "formato": "CSV",
+  "archivo": "jupiter/sisben_4_anonimo_2024dic.csv",
+  "corte": "2024-12",
+  "sha256_zip": "678ab3617a87bb2e0f04d797f277142a52aa031ecf1bf02e6c6a9290ed7452e0",
+  "url": "https://planestadistico.cali.gov.co/amda/index.php/catalog/122/get-microdata",
+  "unidad": "registro del CSV",
+  "registros": 1178807
+}
