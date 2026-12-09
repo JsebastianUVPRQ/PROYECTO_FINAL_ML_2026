@@ -1,0 +1,9 @@
+variable,id_ddi,fila_hoja_DD,descripcion,dominio_documentado,registros_corte,validos_ddi,invalidos_ddi,min_observado,max_observado
+cod_comuna,V252,25,Comuna donde vive la persona encuestada,Comunas: 1 a la 22 | 99: Zona rural,1214135,1214135,0,1.0,99.0
+cod_clase,V250,24,Lugar geográfico donde vive la persona encuestada,1: Cabecera | 2: Centro Poblado | 3: Rural disperso,1214135,1214135,0,1.0,3.0
+cod_corregimiento,V253,26,Corregimiento donde vive la persona encuestada. En la zona rural es el nivel geográfico más detallado que se publica (no se incluye la vereda),0: Zona urbana o sin corregimiento asignado | Corregimientos: 51 al 65 | 51: Navarro | 52: El Hormiguero | 53: Pance | 54: La Buitrera | 55: Villacarmelo | 56: Los Andes | 57: Pichindé | 58: La Leonera | 59: Felidia | 60: El Saladito | 61: La Elvira | 62: La Castilla | 63: La Paz | 64: Montebello | 65: Golondrinas | 99: Corregimiento sin identificar,1214135,1214135,0,0.0,99.0
+ind_tiene_alcantarillado,V259,39,La vivienda cuenta con el servicio público de alcantarillado,1: Si | 2: No,1214135,1214135,0,1.0,2.0
+tip_mat_pisos,V152,36,Material predominante de los pisos de la vivienda,"1: Alfombra o tapete, mármol, parqué, madera pulida y lacada | 2: Baldosa, vinilo, tableta o ladrillo | 3: Cemento o gravilla | 4: Madera burda, madera en mal estado, tabla o tablón | 5: Tierra o arena | 6: Otro",1214135,1214135,0,1.0,6.0
+num_personas_hogar,V225,92,Total de personas con documento válido en el hogar,-,1214135,1214135,0,1.0,18.0
+num_cuartos_dormir,V154,48,Total de cuartos que usa el hogar para dormir,-,1214135,1214135,0,0.0,13.0
+ind_tiene_acueducto,V262,42,La vivienda cuenta con el servicio público de acueducto,1: Si | 2: No,1214135,1214135,0,1.0,2.0
