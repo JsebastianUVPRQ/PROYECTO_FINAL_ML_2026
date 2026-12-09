@@ -73,6 +73,15 @@ python -m venv .venv
 
 El resultado queda en [informe/vivienda.pdf](informe/vivienda.pdf). Para regenerar también el IPVN desde los boletines ejecute `python -m vivienda` con el intérprete del entorno. Para reconstruir el cuadro predial y la geometría desde el WFS público ejecute `python -m vivienda.idesc`. Este último verifica las huellas de la versión consultada. Si el servicio cambia, la copia agregada incluida permite reproducir el estudio original.
 
+En un clon limpio del commit `6630263` de `proyecto_vivienda`, Python 3.12 y Tectonic 0.17 regeneraron las tablas, las figuras y el PDF sin diferencias en Git. Pasaron cinco pruebas. El SHA-256 del PDF comprobado es `ce6009ecc40cc937531c69ec5e20e1956f9e38522a486608680719b2d7f925e6`.
+
+| Resultado en el informe | Entrada utilizada | Código |
+|---|---|---|
+| Espectro, reconstrucción, Ward y perfiles (figuras 1 y 4) | [Matriz comunal](resultados/vivienda/matriz_comunal.csv) | [perfiles.py](vivienda/perfiles.py) |
+| Mapas, pares y predicción con estrato (figura 2) | Matriz comunal, [predios](datos/territorio/estrato_predial.csv) y [límites](datos/territorio/limites_comunas.json) | [idesc.py](vivienda/idesc.py) y [contraste.py](vivienda/contraste.py) |
+| Contribuciones al déficit de 2024 | [Totales transcritos](datos/territorio/deficit_noviembre_2024.csv) | [contraste.py](vivienda/contraste.py) |
+| Precio de vivienda nueva (figura 3) | [Serie, boletines y celdas](resultados/publicos/ipvn_cali.csv) | [ipvn.py](vivienda/ipvn.py) |
+
 ## Reproducir la matriz y los perfiles de Vivienda
 
 Desde un clon de esta rama se puede regenerar el análisis con la matriz agregada incluida.
