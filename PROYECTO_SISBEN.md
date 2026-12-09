@@ -1,6 +1,6 @@
-# Educación, actividad y condiciones de vida de la población registrada en el Sisbén IV de Cali
+# Educación, actividad y condiciones de vida en las comunas de Cali según el registro del Sisbén IV
 
-**Protocolo de proyecto final · Física · Aprendizaje automático**
+**Borrador de proyecto final | Programa de Física | Métodos de Machine Learning en Ciencias Naturales y Exactas**
 
 Estado de la propuesta al 9 de diciembre de 2026. Unidad territorial prevista: comunas urbanas de Santiago de Cali. El producto final de curso será un informe en LaTeX sustentado en los resultados del análisis.
 
@@ -10,13 +10,28 @@ Estado de la propuesta al 9 de diciembre de 2026. Unidad territorial prevista: c
 
 **Palabras clave:** Sisbén IV, Cali, heterogeneidad territorial, estructura etaria, PCA, registro administrativo.
 
+## Introducción y fundamento
+
+Una proporción comunal resume observaciones de muchas personas bajo una regla de selección. En un registro administrativo influyen al menos tres elementos en la comparación entre territorios. El primero es la frecuencia de la característica de interés dentro de cada grupo de edad. El segundo es el peso de esos grupos en cada comuna. El tercero es el conjunto de habitantes que ingresaron al registro y tienen información válida. Una estandarización directa permite estudiar el segundo elemento bajo una población de referencia común. El tercero exige documentar cobertura y límites de interpretación. [Descripción del registro municipal](https://planestadistico.cali.gov.co/amda/index.php/catalog/132) · [Fundamento de la estandarización directa por edad](https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm).
+
+La conexión con la formación en Física está en cómo se construye la matriz observada y cómo se interpreta su espectro. Cambiar los pesos demográficos modifica algunas columnas, las distancias entre filas y, potencialmente, las direcciones de mayor varianza. Se compararán dos representaciones de las mismas comunas bajo dos reglas de medición explícitas. Ello permite distinguir cuánto cambia una conclusión por la forma de agregar observaciones y cuánto se conserva al cambiar esa decisión.
+
 ## Problema, objetivos e hipótesis
 
 La composición por edades cambia la lectura de un porcentaje. Por ejemplo, dos comunas con la misma fracción de adultos en actividad laboral dentro de cada tramo de edad pueden presentar porcentajes totales distintos si una concentra más adultos mayores. Ese efecto puede modificar tanto la distancia entre comunas como su posición en el primer componente. Una segunda dificultad es la selección de quienes figuran en el registro. Toda comparación tendrá por población de referencia a las personas registradas y elegibles para el indicador.
 
 **Pregunta principal.** ¿Qué dimensiones resumen las diferencias de educación, actividad y condiciones de vida entre las poblaciones registradas de las comunas y cuáles se conservan al ajustar su composición por edad?
 
-**Objetivo general.** Caracterizar esos perfiles y su sensibilidad a las decisiones de medición. Los objetivos específicos son auditar el corte y su asignación geográfica, calcular un conjunto breve de indicadores, interpretar las direcciones de mayor variación y evaluar la estabilidad de las comunas próximas en ese espacio. La distribución de grupos Sisbén A–D se describirá como información administrativa complementaria.
+**Objetivo general.** Caracterizar los perfiles socioeconómicos de la población registrada en las comunas urbanas y establecer qué diferencias persisten al comparar estructuras etarias equivalentes.
+
+| Objetivo específico | Evidencia que permitirá evaluarlo |
+|---|---|
+| Delimitar la población incluida por territorio, edad y respuesta. | Balance de registros desde el archivo publicado hasta el denominador de cada indicador. |
+| Cuantificar el efecto de la composición por edad sobre educación y actividad. | Tasas por tramo, pesos comunes y desplazamiento en puntos porcentuales para cada comuna. |
+| Identificar las dimensiones que resumen educación, actividad y acceso a servicios. | Espectros singulares, coeficientes y errores de reconstrucción para uno y dos componentes. |
+| Evaluar si la proximidad entre comunas se conserva al ajustar por edad. | Comparación de distancias, vecinos y estabilidad de las particiones sobre las mismas unidades. |
+
+La distribución de grupos Sisbén A–D se describirá como información administrativa complementaria. Una lectura contextual del dato de pobreza monetaria situará la población estudiada dentro de una discusión más amplia sobre condiciones de vida en Cali.
 
 **H1.** Educación, actividad y acceso a servicios pueden definir más de un eje relevante. Se examinará qué indicadores quedan mal reconstruidos con una sola dimensión y cuánto mejora la reconstrucción al añadir la segunda. **H2.** Parte de la variación entre comunas en educación y actividad puede explicarse aritméticamente por su composición etaria. Se compararán tasas crudas y estandarizadas de las mismas comunas. La persistencia o desaparición de diferencias será un resultado interpretable.
 
@@ -36,12 +51,16 @@ El primer producto será un balance desde el total de filas hasta cada denominad
 
 | Dimensión | Observable propuesto y denominador |
 |---|---|
-| Educación | Porcentaje de personas registradas de 25 años o más que alcanzaron al menos secundaria completa. Verificar equivalencia con `niv_educativo` y `grado_alcanzado`. Si los códigos solo permiten conocer el nivel alcanzado, rotular y calcular esa definición más limitada. Denominador: personas de esa edad con respuesta interpretable. |
+| Educación | Porcentaje de personas registradas de 25 años o más que completaron la educación media o alcanzaron un nivel superior. Se comprobará la correspondencia entre `niv_educativo` y `grado_alcanzado`. El denominador comprenderá las personas de esa edad con respuesta interpretable. |
 | Actividad | Porcentaje de personas registradas de 18 años o más cuya actividad principal del mes fue trabajar, según `tip_actividad_mes`. Denominador: personas de esas edades con respuesta válida. El nombre del indicador conservará la pregunta y el periodo del registro. |
-| Condiciones de vida | Porcentaje de personas registradas que residen en unidades con conexión a internet y porcentaje que reside en vivienda con acueducto, si se validan los campos y sus saltos. Cada porcentaje usará personas con información válida para ese servicio. |
+| Condiciones de vida | Porcentaje de personas registradas que residen en hogares con conexión a internet (`ind_tiene_internet`) y porcentaje que reside en viviendas con acueducto (`ind_tiene_acueducto`). Cada porcentaje usará personas con información válida para el servicio respectivo. |
 | Demografía y clasificación | Porcentaje de personas registradas de 65 años o más y distribución de personas por grupos A–D con clasificación válida. Se utilizarán para describir la población y leer los perfiles. Mantener los grupos fuera del PCA evita que la interpretación reproduzca por construcción una clasificación relacionada con los insumos. |
 
 Una fila personal puede repetir la vivienda y el hogar. Un porcentaje de personas expuestas pondera más a los hogares grandes, propiedad que forma parte de su definición. Para añadir estadísticas de hogares o viviendas se exigirá una clave anónima validada para ese nivel o un tabulado oficial. Se distinguirán la respuesta «no», la información ausente y el salto del cuestionario. Los importes de ingreso solo podrán complementar la discusión si se conocen periodo, unidad y cobertura.
+
+Se verificará que `edad_calculada` corresponde a la edad a la fecha de la encuesta. Para educación se fijará en el diccionario si el umbral identificado corresponde a básica secundaria completa o a educación media completa. El indicador preferente será **media completa o superior** entre personas de 25 años o más. Si el cuestionario solo distingue nivel alcanzado, se utilizará la definición observada y se recalcularán todos los territorios con esa regla. Para actividad, la proporción de adultos cuya actividad principal fue trabajar mide la respuesta a esa pregunta durante el último mes. Una tasa oficial de ocupación exige aplicar las definiciones y universos de la encuesta laboral correspondiente. [Cuestionario y diccionario de la operación](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/related-materials).
+
+Cada tabla de agregados tendrá una fila por comuna, indicador y tramo de edad cuando corresponda. Llevará el número de personas elegibles, el número con respuesta interpretable, el numerador y el porcentaje. Los totales comunales se obtendrán sumando conteos de los tramos antes de calcular proporciones. La media aritmética de los porcentajes comunales se rotulará como media de comunas. La proporción conjunta de personas se calculará con el cociente de las sumas. Ambas cantidades dan pesos distintos al tamaño de las comunas.
 
 ## Método, sensibilidad y criterios de interpretación
 
@@ -54,17 +73,25 @@ $$
 
 Los pesos $w_{gj}$ serán las proporciones de edad de la población registrada elegible con respuesta válida para ese indicador, agrupada sobre las comunas comparadas. Cada comuna recibirá los mismos pesos. Una celda sin denominador impide estimar su tasa. Se combinarán tramos contiguos de manera uniforme si tiene sentido sustantivo o se declarará la comparación no estimable. Se mostrará en puntos porcentuales cuánto cambia cada indicador al estandarizarlo.
 
+Un ejemplo aritmético permite anticipar la lectura de la figura. Supóngase que en dos comunas hipotéticas la proporción que declaró trabajar es 80 % en un tramo y 40 % en otro. Si el primer tramo representa el 60 % de los adultos en una comuna y el 40 % en la otra, las proporciones crudas serán 64 % y 56 %. Al asignar un peso de 50 % a cada tramo, ambas pasan a 60 %. En los datos reales podrán cambiar tanto los pesos como las tasas dentro de cada tramo. Se reportarán el signo y la magnitud de cada cambio, la mediana de los cambios absolutos y las comunas cuya posición relativa cambie.
+
 Se construirá una matriz de comunas por indicadores. La matriz principal contendrá las proporciones crudas de educación, actividad y servicios. En una segunda matriz se sustituirán únicamente las dos primeras por sus versiones ajustadas. Se mantendrán el conjunto de comunas y las definiciones de servicios. Para comparar ambos escenarios se usarán los centros y escalas del escenario crudo, volviendo a centrar antes del PCA. Una columna sin variación se documentará y excluirá en ambos escenarios.
 
 En la matriz centrada $Z=U\Sigma V^\mathsf{T}$, $\sigma_k^2/(n-1)$ mide la varianza sobre el eje $k$, con $n$ comunas. Se mostrarán la fracción de varianza explicada, los coeficientes de cada observable y las coordenadas comunales. Para interpretar un eje se volverá a dos comunas con coordenadas contrastantes y se leerán sus porcentajes con denominador. La comparación entre escenarios usará distancias entre pares y vecinos más próximos, que son insensibles a una inversión de signo de los ejes.
 
 Se ensayará el agrupamiento de Ward sobre los dos primeros componentes cuando ambos sean informativos. Se compararán entre dos y cuatro grupos por silueta y tamaño. Se repetirá el análisis retirando por turno una comuna y un indicador de servicios, comparando las particiones sobre las unidades comunes con el índice de Rand ajustado. Si los grupos cambian al retirar una sola comuna, la discusión se concentrará en qué distancias o ejes sí resultan estables. Las 22 comunas potenciales son unidades territoriales, aunque el archivo contenga muchas filas personales. La sensibilidad por exclusión mide influencia y no constituye un intervalo de confianza poblacional.
 
+**Criterios de comparación.** Para cada rango se reconstruirán las columnas y se expresará su error absoluto medio en puntos porcentuales. Para cada par de comunas se calculará la distancia euclídea en los cuatro indicadores con escalas comunes. La concordancia de las distancias crudas y ajustadas se resumirá mediante la correlación de rangos de Spearman. Se informará también cuántas comunas conservan su vecino más próximo, indicando los empates. Los pares comparten comunas y sus distancias son dependientes. La correlación se interpretará descriptivamente. Las coordenadas en dos componentes se usarán para visualizar si su aproximación retiene las relaciones encontradas en las cuatro dimensiones.
+
+**Sensibilidad a respuestas faltantes.** Para un indicador binario con $a$ respuestas positivas, $m$ faltantes dentro del universo elegible y $N$ personas elegibles, el intervalo $[a/N,(a+m)/N]$ describe los extremos compatibles con esas respuestas faltantes. Se mostrarán los límites para las comparaciones más afectadas. Las personas excluidas por un salto válido de cuestionario se contabilizan fuera de $N$. El intervalo evalúa la incertidumbre por falta de respuesta entre los inscritos y la auditoría territorial dará cuenta por separado de quienes carecen de código comunal.
+
 ## Productos esperados y discusión
 
 El estudio producirá una tabla de cobertura, una figura pareada de tasas crudas y ajustadas, un gráfico de componentes con sus coeficientes y una tabla de estabilidad. En las figuras se indicarán el universo, el periodo, la unidad, la fuente y el tratamiento de ausencias. Un mapa comunal complementará la lectura si la geometría puede verificarse. Los resultados pueden mostrar un gradiente, agrupaciones reproducibles o una estructura demasiado sensible para resumirla en grupos.
 
 El Sisbén se utiliza para focalización. La inscripción y la actualización de registros pueden variar según el territorio. El ajuste por edad aborda solo la composición por edades de las personas registradas. La encuesta de pobreza monetaria del DANE responde a otra pregunta mediante ingresos y líneas de pobreza. Esta diferencia de población y método delimita lo que el artículo podrá afirmar sobre la desigualdad territorial.
+
+Si las tasas cambian al ajustar por edad, pero la mayoría de las comunas conserva sus vecinas, las magnitudes serán sensibles a la composición y la organización multivariada resultará más estable. Si aparecen intercambios frecuentes de vecinas, se volverá a los porcentajes de educación y actividad para identificar qué dimensión produce el cambio. Si los dos primeros ejes tienen varianzas similares, se interpretará conjuntamente el plano que definen. Un perfil continuo o la ausencia de agrupaciones reproducibles constituirán resultados del estudio. La discusión considerará que una comuna reúne barrios heterogéneos y que la proximidad geográfica puede producir semejanzas entre comunas contiguas.
 
 ## Plan de trabajo e informe de curso
 
@@ -73,17 +100,23 @@ El Sisbén se utiliza para focalización. La inscripción y la actualización de
 | 1. Auditar acceso y calidad | Inventario con fecha, versión, unidad, condiciones de acceso y cobertura. Balance de filas, comunas válidas, exclusiones y decisión de viabilidad. |
 | 2. Construir indicadores | Diccionario con códigos, universos y denominadores. Tabla por comuna y por edad que permita recalcular una tasa cruda y su versión ajustada. |
 | 3. Contrastar los perfiles | Scripts que regeneren las figuras desde los agregados compartibles. Espectro singular, coeficientes interpretados, diferencias entre escenarios y análisis de influencia. |
-| 4. Redactar y reproducir | Fuente LaTeX, bibliografía, PDF compilado y README del proyecto elegido. Registrar versiones, orden de ejecución, semillas cuando correspondan, comando de compilación probado y commit de la entrega. |
+| 4. Redactar y reproducir | Fuente LaTeX, bibliografía, PDF compilado y README del estudio del Sisbén en la rama `proyecto_sisben`. Registrar versiones, orden de ejecución, semillas cuando correspondan, comando de compilación probado y commit de la entrega. |
 
 En la **Introducción** se planteará el efecto de composición y se definirá la población. Siguiendo el ejemplo del curso, el primer bloque de **Problemas** desarrollará la medición y el ajuste por edad. El segundo desarrollará la reducción de dimensión y su sensibilidad. Cada bloque integrará metodología, resultados, discusión y conclusión parcial. El **Resumen** se redactará en pasado al terminar los cálculos. La **Conclusión** identificará qué diferencias persisten y con qué alcance. Los **Anexos** incluirán pesos de estandarización, tablas de control, código de una figura y captura de su ejecución.
 
 La rama pública permitirá que un lector reproduzca una figura y compile el PDF desde un clon limpio. El README detallará dónde obtener los datos bajo las condiciones del productor y cómo ejecutar el análisis a partir de agregados autorizados. Las publicaciones mostrarán agregados con resolución compatible con la confidencialidad. Se documentará la supresión o agrupación de celdas pequeñas antes de compartir tablas. Las condiciones del catálogo reservan la redistribución de los materiales a los casos con consentimiento escrito. [Condiciones de acceso del AMDA](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/get-microdata).
+
+La prueba de reproducción del artículo consistirá en reconstruir una tasa cruda y otra ajustada a partir de conteos agregados publicables, y en regenerar la figura comparativa con los mismos pesos, exclusiones y redondeo. Si se requieren agrupaciones por confidencialidad, se publicará una comparación reproducible con esa misma resolución. La rama conservará el diccionario de códigos, la procedencia y huella SHA-256 de la versión de entrada, las decisiones de limpieza y la referencia al commit que genera cada tabla del informe.
 
 ## Bibliografía metodológica
 
 - DAP de Cali. [Ficha, cuestionario y documentación del estudio de mayo de 2026](https://planestadistico.cali.gov.co/amda/index.php/catalog/132/related-materials). Sustentan la construcción y la interpretación de los indicadores.
 - DANE. [Medición de Pobreza Monetaria y Desigualdad 2025](https://microdatos.dane.gov.co/index.php/catalog/908). Describe cobertura, unidad y método de la referencia de ciudad.
 - Jolliffe, I. T. y Cadima, J. (2016). [Principal component analysis: a review and recent developments](https://doi.org/10.1098/rsta.2015.0202). Fundamenta la reducción de dimensión y su interpretación.
+- National Center for Health Statistics. Descripción de la estandarización directa y del papel de la población de referencia. [Age adjustment](https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm).
+- Ward, J. H. (1963). Criterio de mínima varianza para construir grupos jerárquicos. [Artículo original](https://doi.org/10.1080/01621459.1963.10500845).
+- Rousseeuw, P. J. (1987). Diagnóstico de cohesión y separación por siluetas. [Artículo original](https://doi.org/10.1016/0377-0427%2887%2990125-7).
+- Hubert, L. y Arabie, P. (1985). Comparación de particiones ajustada por azar. [Artículo original](https://doi.org/10.1007/BF01908075).
 
 ## Anexo de revisión del borrador
 
