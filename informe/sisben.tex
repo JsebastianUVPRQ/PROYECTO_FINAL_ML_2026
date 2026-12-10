@@ -1,6 +1,6 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=2.2cm,top=2cm,bottom=2.1cm]{geometry}
-\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage{amsmath,graphicx,booktabs,xcolor,longtable,listings}
 \usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
 \hypersetup{pdftitle={Educación, actividad y servicios en las comunas de Cali},pdfsubject={Perfiles del Sisbén IV en dos cortes}}
 \setlength{\parindent}{0pt}
@@ -8,6 +8,13 @@
 \renewcommand{\arraystretch}{1.15}
 \newcommand{\nota}[1]{{\small\color{black!73}#1\par}}
 \newcommand{\hist}{../resultados/historico}
+\newcommand{\campo}[1]{\texttt{\detokenize{#1}}}
+\lstdefinestyle{codigo}{language=Python,basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,
+  numbers=left,numberstyle=\tiny\color{black!57},numbersep=7pt,xleftmargin=1.8em,
+  frame=leftline,rulecolor=\color{black!25},keywordstyle=\bfseries,
+  commentstyle=\color{teal!70!black},aboveskip=5pt,belowskip=5pt,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
 \begin{document}
 {\small\textsc{Métodos de Machine Learning en Ciencias Naturales y Exactas}\hfill Programa de Física}
 \vspace{7pt}\hrule\vspace{12pt}
@@ -159,4 +166,11 @@ Las dos descargas originales se identifican por SHA-256 en sus balances. Los dat
 
 [7] Hubert, L. y Arabie, P. (1985). \href{https://doi.org/10.1007/BF01908075}{Comparing partitions}.
 }
+\smallskip
+\nota{\textbf{Anexos técnicos.}
+\hyperref[an:modelo]{A. Modelamiento matemático} (p.~\pageref{an:modelo}) \enspace
+\hyperref[an:datos]{B. Diccionario analítico} (p.~\pageref{an:datos}) \enspace
+\hyperref[an:codigo]{C. Código y verificación} (p.~\pageref{an:codigo}) \enspace
+\hyperref[an:inventario]{D. Inventario de campos} (p.~\pageref{an:inventario}).}
+\input{anexos}
 \end{document}
