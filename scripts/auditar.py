@@ -205,6 +205,18 @@ def auditar(entrada, salida, huella_esperada=None, estudio=None, *, corte=None, 
                   for k, (e, v, p) in conteos.items()))
     escribir_csv(salida / "conteos_comunales.csv", ("comuna", "indicador", "tramo", "validas", "positivas"),
                  ((*k, v, p) for k, (_, v, p) in conteos.items()))
+    resumen = []
+    for indicador, tramos in INDICADORES.items():
+        celdas = [conteos[c, indicador, t] for c in COMUNAS for t in tramos]
+        e, v, p = map(sum, zip(*celdas))
+        resumen.append((balance["corte"], indicador, e, v, p, e-v, porcentaje(p, e), porcentaje(p+e-v, e)))
+    escribir_csv(salida / "respuesta_urbana.csv", ("corte", "indicador", "elegibles", "validas",
+                 "positivas", "sin_respuesta_interpretable", "minimo_pct", "maximo_pct"), resumen)
+    totales_grupo = {g: sum(grupos[c, g] for c in COMUNAS) for g in ("A", "B", "C", "D")}
+    clasificadas = sum(totales_grupo.values())
+    escribir_csv(salida / "clasificacion_urbana.csv", ("corte", "grupo", "filas", "clasificadas", "pct"),
+                 ((balance["corte"], g, n, clasificadas, porcentaje(n, clasificadas))
+                  for g, n in totales_grupo.items() if idx_grupo is not None))
     return balance
 
 

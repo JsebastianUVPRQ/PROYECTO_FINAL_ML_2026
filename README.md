@@ -4,6 +4,8 @@ Esta rama, `proyecto_sisben`, estudia la educación, la actividad principal y el
 
 ## Resultados entre diciembre de 2024 y mayo de 2026
 
+El informe de investigación incluye la comparación territorial, el PCA, las particiones de Ward, el análisis de influencia y las fuentes. [Leer el informe en PDF](informe/sisben.pdf) · [Fuente LaTeX](informe/sisben.tex)
+
 | Indicador del conjunto urbano registrado | Dic. 2024 | May. 2026 | Cambio (puntos porcentuales) |
 |---|---:|---:|---:|
 | Educación media completa o superior, 25+ (aproximación ajustada por edad) | 48,06 % | 54,40 % | +6,34 |
@@ -20,6 +22,8 @@ Dos componentes explican el 84,92 % de la varianza del perfil con educación y a
 
 ## Reproducir el análisis histórico
 
+El mismo comando regenera los perfiles y los agrupamientos en todos los cortes del manifiesto. El PDF incorpora las figuras guardadas en `resultados/historico/`. Para recompilarlo desde la raíz se verificó `tectonic informe/sisben.tex` con Tectonic 0.17.0. Para actualizar también las figuras del informe se puede elegir `--salida resultados/historico` en el comando de análisis.
+
 Desde la raíz, en PowerShell y con Python 3.12, el siguiente comando de análisis lee todos los periodos del manifiesto, los ordena y calcula las diferencias entre cada par de cortes consecutivos.
 
 ```powershell
@@ -34,6 +38,8 @@ En Linux y macOS el ejecutable del entorno es `.venv/bin/python`. El manifiesto 
 La carpeta de cada periodo en `historico/` contiene sus tasas, figura pareada, espectro, coeficientes, coordenadas, errores de reconstrucción, distancias y vecinas. Los archivos directamente bajo `resultados/` conservan la comparación transversal inicial de 2026 con pesos propios de ese corte. El informe histórico y los valores de esta página utilizan los pesos de 2024.
 
 ## Cortes, fuentes y auditoría
+
+Las tablas de respuesta urbana permiten recalcular los límites por educación indeterminada entre elegibles. La menor tasa cruda urbana compatible con los faltantes de 2026 supera en 3,67 puntos la mayor compatible con los de 2024. La auditoría produce también la composición urbana por grupos A–D cuando el campo existe. [Límites de 2024](resultados/2024-12/respuesta_urbana.csv) · [Límites de 2026](resultados/respuesta_urbana.csv) · [Clasificación urbana de 2026](resultados/clasificacion_urbana.csv)
 
 | Cierre del estudio AMDA | Filas del archivo leído | Urbanas con comuna válida | Rurales | Decisión |
 |---|---:|---:|---:|---|
@@ -81,5 +87,13 @@ Para cada indicador de educación o actividad, el peso de cada tramo es su fracc
 El PCA usa cuatro porcentajes en las comunas completas en ambos escenarios. Divide por las desviaciones estándar muestrales del escenario crudo, centra cada escenario y calcula su SVD. El eje recibe el signo que hace positivo el coeficiente de mayor magnitud. Las tablas incluyen espectro, coordenadas, coeficientes y error absoluto medio por indicador al retener uno o dos componentes, medido en puntos porcentuales. Los archivos de escalas y comunas identifican las unidades y columnas retenidas.
 
 Las distancias euclídeas se calculan en todos los indicadores retenidos. Se comparan por correlación descriptiva de rangos de Spearman y por el conjunto de vecinas a distancia mínima. Para los empates en vecindad se usa una tolerancia numérica relativa y absoluta de `1e-12`. Cada comuna tiene el mismo peso en el PCA. La inscripción en el Sisbén delimita el alcance de las conclusiones. El ajuste permite comparar edades entre personas registradas.
+
+## Agrupamiento y estabilidad
+
+Se aplicó Ward con distancia euclídea a las coordenadas en los dos primeros componentes. Para cada corte y escenario se compararon dos, tres y cuatro grupos. Se registraron los tamaños y se eligió la mayor silueta media, con prioridad al menor número de grupos en un empate exacto. Un plano de rango inferior a dos o una partición con tantos grupos como comunas queda sin estimar. Las etiquetas tienen sentido dentro de cada partición. [Siluetas y tamaños](resultados/historico/ward_modelos.csv) · [Asignaciones por comuna](resultados/historico/ward_grupos.csv)
+
+En los perfiles ajustados, cuatro grupos obtuvieron la mayor silueta en las dos fechas (0,456 y 0,451). La comuna 5 dejó el conjunto de las comunas 17 y 22 y se incorporó al de las comunas 6, 7, 8, 10, 11, 12 y 16. Las otras 21 conservaron su asignación una vez emparejados los grupos por integrantes. El índice de Rand ajustado (ARI) fue 0,910 entre cortes y 0,369 y 0,322 entre los perfiles crudos y ajustados de cada corte. Un ARI de uno indica coincidencia de los pares de comunas agrupados. [Concordancia entre particiones](resultados/historico/ward_concordancia.csv)
+
+Al retirar una comuna se recalcularon las escalas, el PCA y Ward y se compararon las particiones sobre las comunas restantes. Al retirar un servicio se repitió el procedimiento con los tres indicadores restantes. Los pesos de edad permanecieron fijos. Con cuatro grupos ajustados, el ARI mínimo fue 0,543 al retirar la comuna 22 en 2024 y 0,351 al retirar la comuna 1 en 2026. Si se permitía elegir de nuevo el número de grupos, excluir cualquiera de los servicios favorecía dos grupos en ambos cortes. [Sensibilidad por retiro](resultados/historico/ward_sensibilidad.csv) · [Plano de 2024](resultados/historico/2024-12/plano_pca_ajustado.png) · [Plano de 2026](resultados/historico/2026-05/plano_pca_ajustado.png)
 
 Fuente: Alcaldía de Santiago de Cali: https://planeacion.cali.gov.co/amda/index.php/amda

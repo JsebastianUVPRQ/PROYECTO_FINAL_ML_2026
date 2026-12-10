@@ -8,6 +8,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from scripts.auditar import COMUNAS, escribir_csv
+from scripts.agrupamiento import evaluar
 from scripts.comparar import Tasa, calcular, graficar, guardar_tasas, leer_conteos
 from scripts.perfiles import VARIABLES, analizar
 
@@ -134,6 +135,7 @@ def procesar(manifiesto, referencia, salida):
     escribir_csv(salida / "resumen_pca.csv", ("corte", "escenario", "varianza_pc1_pct", "varianza_pc1_pc2_pct",
                  "comunas", "pares", "spearman_crudo_ajustado", "conservan_vecinas"), perfiles)
     figura_temporal(serie, referencia, salida / "cambios_por_comuna.png")
+    evaluar(cortes, salida)
 
 
 if __name__ == "__main__":

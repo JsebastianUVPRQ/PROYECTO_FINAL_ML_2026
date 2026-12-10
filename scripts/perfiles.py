@@ -61,24 +61,27 @@ def matrices(ruta):
     return np.array(COMUNAS)[incluidas], valores[incluidas]
 
 
+def escalas_comunes(x):
+    return x[:, :, 0].std(axis=0, ddof=1), (np.ptp(x, axis=0) > 0).all(axis=1)
+
+
+def descomponer(matriz, escalas):
+    z = (matriz - matriz.mean(axis=0)) / escalas
+    u, sigma, vt = np.linalg.svd(z, full_matrices=False)
+    signos = np.sign(vt[np.arange(len(sigma)), np.abs(vt).argmax(axis=1)])
+    return z, sigma, vt * signos[:, None], u * sigma * signos
+
+
 def analizar(entrada, salida):
     comunas, x = matrices(entrada)
-    escalas = x[:, :, 0].std(axis=0, ddof=1)
-    # Una columna constante en cualquiera de los escenarios sale de ambos.
-    conservar = (np.ptp(x, axis=0) > 0).all(axis=1)
+    escalas, conservar = escalas_comunes(x)
     if not conservar.any():
         raise ValueError("Ningún indicador presenta variación en ambos escenarios.")
     indicadores = np.array(VARIABLES)[conservar]
     espectros, coeficientes, coordenadas, errores = [], [], [], []
     for j, escenario in enumerate(("crudo", "ajustado")):
         matriz = x[:, conservar, j]
-        # Centrar nuevamente tras aplicar el centro crudo equivale a restar la media de cada escenario.
-        z = (matriz - matriz.mean(axis=0)) / escalas[conservar]
-        u, sigma, vt = np.linalg.svd(z, full_matrices=False)
-        # Convención reproducible: coeficiente de mayor magnitud positivo.
-        signos = np.sign(vt[np.arange(len(sigma)), np.abs(vt).argmax(axis=1)])
-        vt *= signos[:, None]
-        scores = u * sigma * signos
+        z, sigma, vt, scores = descomponer(matriz, escalas[conservar])
         varianza = sigma**2 / (len(comunas) - 1)
         for k, s in enumerate(sigma):
             espectros.append((escenario, k + 1, s, varianza[k], 100 * varianza[k] / varianza.sum()))

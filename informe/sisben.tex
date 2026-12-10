@@ -1,0 +1,162 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2.2cm,top=2cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Educación, actividad y servicios en las comunas de Cali},pdfsubject={Perfiles del Sisbén IV en dos cortes}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\nota}[1]{{\small\color{black!73}#1\par}}
+\newcommand{\hist}{../resultados/historico}
+\begin{document}
+{\small\textsc{Métodos de Machine Learning en Ciencias Naturales y Exactas}\hfill Programa de Física}
+\vspace{7pt}\hrule\vspace{12pt}
+{\LARGE\bfseries Educación, actividad y servicios en las comunas de Cali según el Sisbén IV\par}
+{\large Ajuste por edad y estabilidad de los perfiles entre diciembre de 2024 y mayo de 2026\par}
+\nota{Informe de análisis \hfill 9 de diciembre de 2026}
+
+\section*{Resumen}
+Se compararon dos cortes acumulados del registro del Sisbén IV en las 22 comunas urbanas de Cali. Con la estructura de edad de 2024 como referencia, la proporción educativa ajustada aumentó en todas las comunas. En el conjunto urbano pasó de 48,06\,\% a 54,40\,\%. La proporción ajustada que declaró trabajar como actividad principal pasó de 36,39\,\% a 35,16\,\%. Dos componentes principales explicaron el 84,92\,\% y el 85,97\,\% de la varianza de los perfiles ajustados. El método de Ward favoreció cuatro grupos entre las opciones ensayadas. Su composición fue parecida entre fechas, pero sensible a la participación de comunas concretas y a cuáles servicios se incluyeron.
+
+\section*{Pregunta y población}
+¿Qué diferencias entre comunas persisten cuando se iguala la distribución de edades de las personas registradas? Una comuna con mayor proporción de adultos mayores puede mostrar un porcentaje distinto de actividad aunque las tasas dentro de cada edad sean semejantes. Para examinar esa posibilidad se calcularon proporciones crudas y ajustadas, y luego se compararon las distancias y agrupaciones entre territorios.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule Archivo de personas & Diciembre 2024 & Mayo 2026\\ \midrule
+Filas de la descarga & 1.178.807 & 1.220.843\\
+Cabecera con comuna válida & 1.132.598 & 1.172.638\\
+Zona rural & 46.209 & 48.205\\
+Urbanas con edad indeterminada tras auditoría & 11 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\nota{Cuadro 1. Conteos de los archivos anonimizados de distribución de los estudios AMDA 122 y 132. En ambos, todas las filas quedaron asignadas a una de las dos zonas.}
+
+Se incluyeron registros de cabecera con comuna del 1 al 22. En 2024 se aceptaron edades enteras de 0 a 120 años. Once filas urbanas superaron el límite y conservaron su elegibilidad para servicios. En 2026 la edad se difundió en quinquenios y el último intervalo quedó abierto en 80 años. La descarga de 2026 y el SAV descrito en el catálogo tienen distintos tamaños. El cierre usado corresponde al estudio y los conteos corresponden al CSV entregado.
+
+Cada fila aporta una observación personal. Cuando se informa internet o acueducto, los porcentajes miden personas que residen en hogares o viviendas con el servicio. Una persona puede figurar en ambos archivos. Las comparaciones describen la población registrada en cada fecha y las diferencias también pueden reflejar actualizaciones y cambios de cobertura.
+
+\newpage
+\section*{1. Medición y cambio entre cortes}
+Se aproximó la educación media completa o superior mediante nivel 4 con grado 11--13 aprobado, o nivel 5--7, entre personas de 25 años o más. En actividad se contó la respuesta «trabajando» durante el último mes entre personas de 20 años o más. Ese umbral permite respetar el quinquenio 15--19 de 2026. Para internet y acueducto se usaron todas las respuestas personales válidas al indicador respectivo.
+
+Para comuna $c$, indicador $j$ y edad $g$, sean $a_{cgj}$ las respuestas positivas y $n_{cgj}$ las válidas. La tasa cruda suma observaciones antes de dividir. La ajustada usa los pesos $w_{gj}$ de las respuestas válidas de 2024 en las 22 comunas. La estandarización directa [2] se expresa como
+\[
+ P^{\rm crudo}_{cj}=100\,\frac{\sum_g a_{cgj}}{\sum_g n_{cgj}},\qquad
+ P^{\rm ajustado}_{cj}=100\sum_g w_{gj}\,\frac{a_{cgj}}{n_{cgj}} .
+\]
+Cada territorio y cada corte reciben los mismos pesos para un indicador. Para el conjunto urbano se agregan primero los conteos de las comunas dentro de cada tramo.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule Indicador urbano (\%) & Dic.\ 2024 & May.\ 2026 & Cambio (pp)\\\midrule
+Educación, 25+ (cruda)      &48,06&52,92&+4,86\\
+Educación, 25+ (ajustada)   &48,06&54,40&+6,34\\
+Trabajo, 20+ (cruda)        &36,39&34,60&$-$1,79\\
+Trabajo, 20+ (ajustada)     &36,39&35,16&$-$1,23\\
+Internet en el hogar        &26,05&25,51&$-$0,54\\
+Acueducto en la vivienda    &97,83&97,71&$-$0,12\\
+Edad de 65 años o más       &9,31&12,21&+2,90\\ \bottomrule
+\end{tabular}\end{center}
+\nota{Cuadro 2. Porcentajes entre registros válidos. Diferencias calculadas antes de redondear. Las tasas crudas y ajustadas del conjunto urbano coinciden en el corte de referencia por construcción.}
+
+\textbf{Falta de respuesta.} Para educación hubo 332.423 respuestas positivas entre 691.629 válidas en 2024 y 413.046 entre 780.523 en 2026. Quedaron 8.431 y 8.366 respuestas indeterminadas dentro de los respectivos universos elegibles. Si todas fueran negativas, o todas positivas, las tasas crudas urbanas quedarían entre 47,48 y 48,69\,\% en 2024 y entre 52,36 y 53,42\,\% en 2026. Incluso al usar el extremo superior inicial y el inferior final, la diferencia es positiva (+3,67 pp). La comuna 2 presentó los intervalos más amplios en ambos cortes. Entre sus 8.832 elegibles de 2024, los extremos fueron 47,85 y 56,74\,\%. Entre 10.241 elegibles de 2026 fueron 53,30 y 60,16\,\%. El solapamiento limita la conclusión sobre el cambio crudo en esa comuna.
+
+\textbf{Variación territorial.} En educación ajustada, el cambio fue de +3,62 pp en la comuna 17 a +7,21 pp en la 1. En trabajo ajustado, siete comunas aumentaron y quince disminuyeron. Los extremos fueron la comuna 16 ($-$4,61 pp) y la 19 (+3,60 pp). Los dos cortes dejan abierta la trayectoria seguida entre ambas fechas.
+
+\newpage
+\section*{Distribución territorial de los cambios}
+\begin{center}
+\includegraphics[width=.94\linewidth]{\hist/cambios_por_comuna.png}
+\end{center}
+\nota{Figura 1. Cada punto es la diferencia de un porcentaje comunal entre mayo de 2026 y diciembre de 2024. La línea vertical marca cambio cero. Los cuatro paneles comparten escala.}
+
+El cambio urbano de internet fue de $-$0,54 pp, pero en la comuna 19 aumentó 4,34 pp y en la 5 disminuyó 3,85 pp. La proporción de personas con acueducto superó el 97\,\% en el conjunto urbano en ambas fechas. Sus variaciones comunales fueron pequeñas en la escala de la figura y aún así aportaron información sobre el segundo componente al estandarizar las columnas.
+
+\textbf{Contexto administrativo.} En mayo de 2026, entre 1.172.635 registros urbanos con clasificación válida, el 15,49\,\% pertenecía al grupo A, el 32,11\,\% al B, el 40,30\,\% al C y el 12,09\,\% al D. El anonimizado de 2024 carece de ese campo. Estas categorías describen la clasificación administrativa del hogar asociado a cada registro. La medición de pobreza monetaria del DANE usa ingresos y líneas de pobreza. Sus resultados por ciudad tienen otro universo y nivel de agregación [3].
+
+\newpage
+\section*{2. Dimensiones de los perfiles comunales}
+Para cada corte se construyeron dos matrices de 22 comunas por cuatro indicadores. El escenario ajustado reemplaza educación y actividad por sus tasas estandarizadas. Las columnas se centraron por escenario y se dividieron por sus desviaciones estándar muestrales del escenario crudo del mismo corte. En $Z=U\Sigma V^\mathsf{T}$, los coeficientes de cada eje son las filas de $V^\mathsf{T}$, las coordenadas son $U\Sigma$ y la fracción de varianza corresponde a $\sigma_k^2/\sum_l\sigma_l^2$. Cada comuna tiene igual peso [4].
+
+\begin{center}\small
+\begin{tabular}{llrr}
+\toprule Corte & Escenario & CP1 (\%) & CP1 y CP2 (\%)\\ \midrule
+Diciembre 2024 & Crudo & 50,77 & 82,71\\
+               & Ajustado & 52,49 & 84,92\\
+Mayo 2026      & Crudo & 57,50 & 83,83\\
+               & Ajustado & 58,56 & 85,97\\ \bottomrule
+\end{tabular}\end{center}
+\nota{Cuadro 3. Varianza explicada dentro del corte y escenario indicados.}
+\begin{center}
+\includegraphics[width=.94\linewidth]{\hist/2026-05/plano_pca_ajustado.png}
+\end{center}
+\nota{Figura 2. Coordenadas ajustadas y coeficientes en mayo de 2026. Las comunas en los extremos aparecen rotuladas. El color indica el agrupamiento de Ward. Los ejes se estiman dentro de cada fecha.}
+
+En mayo de 2026 los coeficientes del primer eje fueron 0,64 para educación y 0,64 para internet. Las comunas 17 y 20 ocuparon los extremos de este eje en ambos cortes. En 2026, la comuna 17 registró 58,30\,\% de internet (5.134 de 8.806) y 78,83\,\% de educación ajustada. La comuna 20 registró 11,15\,\% (6.379 de 57.214) y 43,94\,\%, respectivamente.
+
+El segundo eje tuvo un coeficiente de 0,92 para acueducto. Al pasar de uno a dos componentes, su error absoluto medio de reconstrucción bajó de 3,39 a 1,01 pp. El error de internet pasó de 2,01 a 1,94 pp. La segunda dimensión aporta sobre todo información que el primer eje pierde sobre el acueducto.
+
+\newpage
+\section*{3. Agrupamientos y sensibilidad}
+Ward reúne los grupos cuya fusión produce el menor incremento de la suma de cuadrados interna [5]. Se aplicó a las coordenadas de los dos primeros componentes de cada escenario. Para $k=2,3,4$ se calculó la silueta euclídea media y se registraron todos los tamaños. Se eligió la mayor silueta, que favorece puntos próximos a su grupo y separados del grupo alternativo más cercano [6]. Las etiquetas se asignaron por orden de aparición de las comunas.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule Perfil ajustado & Dic.\ 2024 & May.\ 2026\\ \midrule
+Silueta para $k=2$ / $3$ / $4$ & 0,385 / 0,382 / 0,456 & 0,373 / 0,371 / 0,451\\
+Tamaños con $k=4$, de mayor a menor & 10, 7, 3, 2 & 10, 8, 2, 2\\
+Retiros de una comuna con ARI igual a 1 & 19 de 22 & 17 de 22\\
+ARI mínimo al retirar una comuna & 0,543 (comuna 22) & 0,351 (comuna 1)\\
+ARI al retirar internet / acueducto & 0,835 / 0,705 & 0,568 / 0,570\\ \bottomrule
+\end{tabular}\end{center}
+\nota{Cuadro 4. El índice de Rand ajustado (ARI) compara pares de comunas en dos particiones y corrige la concordancia esperada por azar. Uno indica coincidencia completa salvo los nombres de los grupos [7]. Las filas de sensibilidad mantienen $k=4$.}
+
+Al retirar una comuna se recalcularon las escalas, el PCA y Ward en las 21 restantes. Al retirar un servicio se recalculó el perfil con tres indicadores en las 22 comunas. En ambas pruebas se mantuvo la referencia etaria de diciembre de 2024. El ARI se calculó sobre las unidades compartidas. Al repetir también la selección de $k$ tras retirar cualquiera de los servicios, la silueta favoreció dos grupos en los cuatro ensayos ajustados.
+
+\textbf{Entre fechas.} Con cuatro grupos ajustados, el ARI fue 0,910. La comuna 5 se agrupó con las comunas 17 y 22 en 2024 y se unió en 2026 al conjunto que en 2024 formaban las comunas 6, 7, 8, 10, 11, 12 y 16. Tras emparejar los grupos por integrantes, las otras 21 mantuvieron su asignación. En los perfiles crudos, la concordancia temporal para cuatro grupos fue 0,720.
+
+\textbf{Dentro de cada fecha.} Al pasar del perfil crudo al ajustado, el ARI para cuatro grupos fue 0,369 en 2024 y 0,322 en 2026. En cambio, el orden de las 231 distancias en las cuatro dimensiones tuvo correlaciones de Spearman de 0,983 y 0,978. Se conservaron las vecinas más cercanas de 19 y 14 comunas, respectivamente. La geometría general puede persistir aunque cambien las fronteras de una partición.
+
+\textbf{Conclusión.} Se observa un eje educativo y de conectividad en ambas fechas y una segunda dimensión asociada al acueducto. Las agrupaciones ajustadas se parecen entre cortes, pero responden a la elección de servicios y a la presencia de ciertas comunas. Su utilidad es describir combinaciones territoriales del registro. El diseño deja abiertas las trayectorias individuales, la selección de los hogares encuestados y la heterogeneidad entre barrios.
+
+\newpage
+\section*{Anexo de reproducción}
+Los pesos de referencia se obtuvieron de los denominadores válidos de diciembre de 2024. Un ejemplo independiente es la tasa cruda de educación urbana de mayo de 2026, $100(413.046/780.523)=52,92\,\%$. Para recalcular su versión ajustada se usa, en cada tramo, la proporción positiva del corte de 2026 ponderada por la columna de educación del cuadro 5. Los porcentajes de 2026 fueron 74,84, 43,41 y 14,79\,\% en edades de 25--44, 45--64 y 65 o más. Su promedio ponderado fue 54,40\,\%.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule Edad & Peso de educación & Peso de actividad\\ \midrule
+20--24 & Fuera del universo & 0,117288\\
+25--44 & 0,488041 & 0,432463\\
+45--64 & 0,360197 & 0,317298\\
+65 o más & 0,151762 & 0,132951\\ \bottomrule
+\end{tabular}\end{center}
+\nota{Cuadro 5. Pesos sobre 691.629 respuestas educativas y 793.079 de actividad. Los archivos del repositorio conservan los valores sin redondear.}
+
+Con Python 3.12 y las dependencias de \texttt{requirements.txt}, este código ejecutado desde la raíz reconstruye las figuras 1 y 2, las tasas por comuna, los errores de reconstrucción y las particiones desde los conteos compartidos.
+{\small\begin{verbatim}
+from pathlib import Path
+from scripts.historico import procesar
+procesar(Path("fuentes/cortes.csv"), "2024-12",
+         Path("salidas_locales/historico"))
+\end{verbatim}}
+Las dos descargas originales se identifican por SHA-256 en sus balances. Los datos personales se procesan localmente. El repositorio contiene conteos comunales, agregados urbanos y salidas del análisis. El procedimiento es determinista. El README incluye los comandos de auditoría, prueba y compilación.
+
+\section*{Fuentes y bibliografía}
+{\small
+[1] Departamento Administrativo de Planeación de Cali. Sisbén IV, diccionarios y microdatos anonimizados. \href{https://planestadistico.cali.gov.co/amda/index.php/catalog/122}{Estudio 122 (2024)}, recurso 1836, y \href{https://planestadistico.cali.gov.co/amda/index.php/catalog/132}{estudio 132 (2026)}, recurso 1909. Fuente: Alcaldía de Santiago de Cali: \url{https://planeacion.cali.gov.co/amda/index.php/amda}.
+
+[2] National Cancer Institute, SEER. \href{https://seer.cancer.gov/seerstat/tutorials/aarates/definition.html}{Age-adjusted rates}. Fundamento de la estandarización directa.
+
+[3] DANE. \href{https://www.dane.gov.co/files/operaciones/PM/cp-PM-2025.pdf}{Pobreza monetaria 2025}. Resultados de ciudad basados en la GEIH y registros administrativos.
+
+[4] Jolliffe, I. y Cadima, J. (2016). \href{https://doi.org/10.1098/rsta.2015.0202}{Principal component analysis: a review and recent developments}.
+
+[5] Ward, J. H. (1963). \href{https://doi.org/10.1080/01621459.1963.10500845}{Hierarchical grouping to optimize an objective function}.
+
+[6] Rousseeuw, P. (1987). \href{https://doi.org/10.1016/0377-0427(87)90125-7}{Silhouettes: a graphical aid to the interpretation and validation of cluster analysis}.
+
+[7] Hubert, L. y Arabie, P. (1985). \href{https://doi.org/10.1007/BF01908075}{Comparing partitions}.
+}
+\end{document}
