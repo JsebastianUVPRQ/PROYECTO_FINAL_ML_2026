@@ -1,0 +1,209 @@
+\clearpage
+\appendix
+\section{Modelamiento matemático}\label{an:modelo}
+\subsection*{De la fila personal al estimador comunal}
+Sea $t$ un corte del registro, $c$ una comuna urbana, $j$ un indicador y $g$ un tramo de edad. Para servicios, $g$ adopta la categoría única \campo{total}. En la celda $(t,c,g,j)$, $E$ cuenta registros elegibles, $N$ cuenta los elegibles con respuesta interpretable y $A$ cuenta las respuestas positivas. Cada fila aporta como máximo una unidad a cada conteo del indicador. Se cumple $0\leq A\leq N\leq E$. Los cocientes con denominador cero quedan vacíos.
+
+La tasa específica es $p_{tcgj}=A_{tcgj}/N_{tcgj}$. Para educación y actividad, el peso del tramo en el corte de referencia $t_0$ se calcula con todas las respuestas válidas de las comunas. Las tasas en porcentaje se obtienen mediante
+\begin{align}
+ w_{gj}&=\frac{\sum_c N_{t_0cgj}}{\sum_h\sum_c N_{t_0chj}},
+ & \sum_g w_{gj}&=1,\\
+ P^{\rm cr}_{tcj}&=100\,\frac{\sum_g A_{tcgj}}{\sum_g N_{tcgj}},
+ &P^{\rm aj}_{tcj}&=100\sum_g w_{gj}p_{tcgj}.
+\end{align}
+El ajuste requiere soporte en todos los tramos de la referencia y de la comuna. Para el total urbano se suman las comunas dentro de cada edad antes de aplicar los pesos. El ajuste dentro de un corte es $P^{\rm aj}_{tcj}-P^{\rm cr}_{tcj}$; el cambio temporal ajustado es $P^{\rm aj}_{t_2cj}-P^{\rm aj}_{t_1cj}$. Ambos se expresan en puntos porcentuales (pp).
+
+\subsection*{Educación en la comuna 1}
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule Tramo & Peso urbano de referencia & Dic.\ 2024, $A/N$ & May.\ 2026, $A/N$\\\midrule
+25--44 & $337.543/691.629$ & $8.422/12.591$ & $9.994/13.467$\\
+45--64 & $249.123/691.629$ & $2.709/9.195$ & $3.898/10.216$\\
+65 o más & $104.963/691.629$ & $292/3.750$ & $561/5.053$\\\bottomrule
+\end{tabular}
+\end{center}
+En 2026, la tasa cruda es $100(14.453/28.736)=50,2958\,\%$. Multiplicar cada fracción de la última columna por su peso da una tasa ajustada de $51,6465\,\%$. En 2024 las tasas fueron $44,7329\,\%$ y $44,4383\,\%$. Por tanto, el cambio ajustado entre fechas fue $+7,2082$ pp y el efecto aritmético de aplicar los pesos dentro de 2026 fue $+1,3507$ pp. El listado del anexo~\ref{an:codigo} verifica estos cuatro porcentajes con aritmética racional.
+
+\subsection*{Extremos compatibles con las respuestas indeterminadas}
+Si $M=E-N$ y $E>0$, asignar a los $M$ casos primero cero y luego uno da el intervalo $[L,U]=[100A/E,\,100(A+M)/E]$. Su ancho es $100M/E$. Para dos cortes, los extremos del cambio crudo son $L_2-U_1$ y $U_2-L_1$. En la educación urbana, el extremo inferior observado fue $52,357936-48,689255=3,668681$ pp. Este cálculo condiciona sobre la elegibilidad observada. Las posibles omisiones del registro y las edades que impiden establecer elegibilidad quedan fuera de estos límites.
+
+\clearpage
+\subsection*{Escalamiento, componentes principales y distancias}
+En cada corte se forma $X^{(s)}\in\mathbb{R}^{n\times p}$ con una fila por comuna y una columna por indicador. En los dos cortes, $n=22$ y $p=4$. El escenario $s=0$ utiliza porcentajes crudos y $s=1$ sustituye educación y actividad por sus porcentajes ajustados. Se retienen las comunas completas y los indicadores con variación en ambos escenarios del corte. Se requieren al menos tres comunas completas para el análisis implementado.
+
+Para cada indicador $j$ se calcula la desviación muestral $d_j$ del escenario crudo y la media $\bar X^{(s)}_j$ del escenario correspondiente:
+\begin{equation}
+ d_j=\sqrt{\frac{\sum_c(X^{(0)}_{cj}-\bar X^{(0)}_j)^2}{n-1}},
+ \qquad Z^{(s)}_{cj}=\frac{X^{(s)}_{cj}-\bar X^{(s)}_j}{d_j}.
+\end{equation}
+Así, una unidad en una columna de $Z$ equivale a una desviación estándar cruda dentro del corte. En lo que sigue se omite el superíndice del escenario. Con la descomposición $Z=U\Sigma V^\mathsf{T}$, la proyección de las comunas es $T=ZV=U\Sigma$. Se orienta cada eje para que el coeficiente de mayor valor absoluto en $V$ sea positivo. El signo facilita la lectura de las figuras.
+\begin{equation}
+ \lambda_k=\frac{\sigma_k^2}{n-1},\qquad
+ v_k=100\,\frac{\lambda_k}{\sum_\ell\lambda_\ell},\qquad
+ \widehat X_{cj}^{(r)}=\bar X_j+d_j(T_{[:,1:r]}V_{[:,1:r]}^\mathsf{T})_{cj}.
+\end{equation}
+Los subíndices $[:,1:r]$ designan las primeras $r$ columnas. Para medir qué información pierde cada indicador, el error reportado es
+\[
+ {\rm EAM}^{(r)}_j=\frac{1}{n}\sum_c|X_{cj}-\widehat X_{cj}^{(r)}|
+ \quad\text{(puntos porcentuales).}
+\]
+En el escenario ajustado de mayo de 2026, $\sigma_1=6,9411$ y $\lambda_1=2,2942$. El primer eje explica el 58,56\,\% de la varianza. Incorporar el segundo eje reduce el EAM de acueducto de 3,39 a 1,01 pp. Las coordenadas se interpretan dentro del corte donde se estimaron sus ejes.
+
+\textbf{Proximidad entre comunas.} La distancia completa entre $c$ y $c'$ es $D_{cc'}=\big(\sum_j (Z_{cj}-Z_{c'j})^2\big)^{1/2}$. Para $n=22$ hay $\binom{22}{2}=231$ pares. Se compara el orden de estas distancias entre escenarios por correlación de Spearman, calculada como la correlación de sus rangos con rango medio en empates. Cada conjunto de vecinas incluye todas las comunas a distancia mínima según las tolerancias absoluta y relativa de $10^{-12}$. El agrupamiento que sigue utiliza las distancias euclídeas en las dos primeras columnas de $T$.
+
+\clearpage
+\subsection*{Ward, elección del número de grupos y concordancia}
+Para dos grupos $G$ y $H$ con centroides $\mu_G,\mu_H$ en el plano principal, Ward minimiza en cada fusión el incremento de la suma de cuadrados dentro de los grupos [5]:
+\begin{equation}
+ \Delta(G,H)=\frac{|G|\,|H|}{|G|+|H|}\,\|\mu_G-\mu_H\|_2^2 .
+\end{equation}
+Al cortar el árbol en $k$ grupos se calcula, para la comuna $i$, la distancia media $a_i$ a las demás comunas de su grupo y la menor distancia media $b_i$ a otro grupo. Su silueta es $s_i=(b_i-a_i)/\max(a_i,b_i)$, en $[-1,1]$. Una comuna sola en su grupo recibe silueta cero. Se elige el $k$ de mayor $\bar s=n^{-1}\sum_i s_i$ entre 2, 3 y 4, siempre que $k<n$. Un empate exacto favorece al menor $k$. El cálculo exige dos direcciones de variación numéricamente distinguibles.
+
+Para dos particiones sobre las mismas $n$ comunas, $m_{uv}$ cuenta las asignadas al grupo $u$ en la primera y al $v$ en la segunda. Sean $r_u$ y $q_v$ los totales marginales. Con $B(x)=x(x-1)/2$, se definen
+\[
+ S=\sum_{uv}B(m_{uv}),\qquad R=\sum_u B(r_u),\qquad
+ C=\sum_v B(q_v),\qquad E_0=RC/B(n).
+\]
+El índice de Rand ajustado es $(S-E_0)/[(R+C)/2-E_0]$ cuando el denominador es positivo. Permutar etiquetas conserva el valor. Un acuerdo equivalente al esperado al azar da cero y particiones idénticas dan uno [7].
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule & \multicolumn{4}{c}{Grupo ajustado en mayo de 2026} &\\
+\cmidrule(lr){2-5} Dic.\ 2024 & G1 & G2 & G3 & G4 & Total\\\midrule
+G1 & 10 & 0 & 0 & 0 & 10\\
+G2 & 0 & 2 & 0 & 0 & 2\\
+G3 & 0 & 0 & 1 & 2 & 3\\
+G4 & 0 & 0 & 7 & 0 & 7\\\midrule
+Total & 10 & 2 & 8 & 2 & 22\\\bottomrule
+\end{tabular}
+\end{center}
+El cruce de \campo{ward_grupos.csv} da $S=68$, $R=70$, $C=75$ y $B(22)=231$, de donde $\mathrm{ARI}=0,909589$. La celda G3/G3 de una comuna corresponde a la comuna 5. La etiqueta G4 de 2024 pasa a ser G3 en 2026 para sus siete integrantes.
+
+\textbf{Influencia.} Cada retiro vuelve a estimar las escalas y el plano sobre las filas o columnas retenidas. La comparación a $k$ fijo restringe la partición original a las comunas compartidas. También se registra el $k$ que gana por silueta tras cada retiro. Dos cortes por dos escenarios, tres valores de $k$ y 24 retiros (22 comunas y dos servicios) producen 288 comparaciones. Los pesos por edad se mantienen fijos en todos los ensayos.
+
+\clearpage
+\section{Diccionario analítico de los conjuntos de datos}\label{an:datos}
+\subsection*{Archivos de origen y correspondencia territorial}
+Cada descarga corresponde a una base de personas del Departamento Administrativo de Planeación de Cali. La fecha identifica el cierre del estudio. Las dos versiones históricas verificadas se seleccionan mediante \campo{fuentes/cortes.csv}. En el anexo~\ref{an:inventario} se puede localizar cualquier columna por nombre y posición en el CSV.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.22\linewidth}p{.32\linewidth}p{.35\linewidth}@{}}
+\toprule Propiedad & Diciembre de 2024 & Mayo de 2026\\\midrule
+Catálogo y entrega & AMDA 122, recurso 1836, ZIP con un CSV. & AMDA 132, recurso 1909, CSV directo.\\
+Identificador & \campo{ASC-DAP-AESIV-2024} & \campo{ASC-DAP-AESIV-2026}\\
+Lectura & UTF-8, coma, 138 columnas, incluida una columna índice. & UTF-8, punto y coma, 124 columnas.\\
+Geografía & \campo{cod_mpio}=76001, clase y comuna. & Municipio nominal \campo{nom_mpio}, clase y comuna. La auditoría usa el ámbito municipal del archivo, clase y comuna.\\
+Edad & \campo{edad_calculada}, años enteros de 0 a 120 para las medidas etarias. & \campo{rango_edad}, quinquenios hasta 75--79 y categoría «80 y más».\\
+Clasificación & Campo de grupo ausente en la descarga. & \campo{grupo}, categorías A, B, C y D.\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Clave territorial.} \campo{cod_clase} distingue cabecera (1), centro poblado (2) y rural disperso (3). Las comunas 1--22 son urbanas cuando la clase es 1. En las clases 2 y 3, comuna 99 indica registro rural. Los ceros iniciales de la comuna se normalizan. Un vacío da geografía faltante y otra combinación da geografía inconsistente. En los dos archivos observados, ambas exclusiones sumaron cero.
+
+\textbf{Lectura de edades.} Las medidas educativas empiezan a los 25 años y las de actividad, a los 20. El indicador de edad usa todas las filas urbanas con edad interpretable. Las personas sin edad interpretable conservan su elegibilidad para servicios. En 2026 se utiliza el extremo inferior del quinquenio para asignar cada fila a un tramo analítico. Todos los puntos de corte coinciden con fronteras de quinquenio.
+
+\textbf{Procedencia.} El ZIP de 2024 contiene \campo{jupiter/sisben_4_anonimo_2024dic.csv}. El CSV de 2026 contiene 1.220.843 registros y el SAV descrito en la ficha del estudio tiene 1.214.135. Las dimensiones y los denominadores del análisis se verificaron sobre los bytes de cada descarga. El balance JSON conserva nombre, tamaño en bytes y la huella SHA-256 completa. El barrido de 2019 figura en el inventario de fuentes del proyecto y queda pendiente de auditoría de comparabilidad.
+
+\nota{Documentación primaria de los campos y sus categorías.
+\href{https://planestadistico.cali.gov.co/amda/index.php/catalog/122/related-materials}{Diccionario y cuestionario de 2024} y
+\href{https://planestadistico.cali.gov.co/amda/index.php/catalog/132/related-materials}{diccionario y cuestionario de 2026}.}
+
+\clearpage
+\subsection*{Variables que entran en las tasas}
+\textbf{Educación.} El campo ordinal \campo{niv_educativo} y el entero \campo{grado_alcanzado} responden a dos preguntas distintas. El primero identifica el nivel más alto alcanzado y el segundo el último grado o año aprobado en ese nivel. La codificación que aplica el análisis entre registros de 25 años o más es la siguiente.
+\begin{center}\small
+\begin{tabular}{@{}lp{.46\linewidth}l@{}}
+\toprule Nivel & Interpretación y condición de grado & Respuesta\\\midrule
+0--3 & Ninguno, preescolar, básica primaria o básica secundaria & Negativa\\
+4 & Media con grado aprobado 10 & Negativa\\
+4 & Media con grado aprobado 11, 12 o 13 & Positiva\\
+4 & Grado vacío, 0 o valor ajeno a 10--13 & Indeterminada\\
+5--7 & Técnico o tecnológico, universitario o posgrado & Positiva\\
+Otro o vacío & Nivel sin interpretación en la regla & Indeterminada\\\bottomrule
+\end{tabular}
+\end{center}
+El XLSX del productor indica 0--6 en la fila de grado, aunque describe la educación media como grados 10--13. La regla documenta el uso conjunto del cuestionario, del nivel de estudios y de los grados observados en ambas descargas.
+
+\textbf{Actividad.} \campo{tip_actividad_mes} es una categoría personal. En registros de 20 años o más, 1 significa que trabajar fue la actividad principal del último mes. Las demás respuestas válidas son 0 (sin actividad), 2 (búsqueda de trabajo), 3 (estudio), 4 (oficios del hogar), 5 (rentista), 6 (jubilación o pensión) y 7 (incapacidad permanente para trabajar). Un código externo a 0--7 o un vacío queda indeterminado.
+
+\textbf{Servicios.} \campo{ind_tiene_internet} pertenece al hogar y \campo{ind_tiene_acueducto}, a la vivienda. Ambos codifican 1 para presencia y 2 para ausencia. Las demás respuestas quedan fuera del denominador válido. Un servicio puede repetirse en las filas de varias personas del mismo hogar. El denominador que se reporta es personal.
+
+\textbf{Descriptores.} \campo{edad_65_mas} es una variable derivada que indica edad interpretable de 65 años o más frente a las demás edades interpretables. En 2026, \campo{grupo} se resume sobre registros urbanos con grupo A--D válido. Estos descriptores contextualizan los perfiles. El PCA utiliza únicamente educación, actividad, internet y acueducto.
+
+\textbf{Controles de integridad.} El lector de conteos exige una única fila por comuna, indicador y tramo. Cada comuna aporta 3 celdas de educación, 4 de actividad y 3 celdas totales para internet, acueducto y edad. Se esperan 220 filas por corte incluso si una celda tiene cero respuestas. Un cero en un conteo indica una celda observada; el campo vacío de una tasa indica que el cálculo carece de denominador o que el ajuste no corresponde al indicador.
+
+\clearpage
+\subsection*{Cómo leer los conjuntos derivados}
+Los CSV de resultados usan UTF-8, coma como delimitador y punto decimal. Los sufijos \campo{_pct} y \campo{_pp} distinguen porcentajes y puntos porcentuales. Los nombres de columnas son los del repositorio. En el manifiesto, \campo{conteos} y \campo{balance} son rutas relativas a la carpeta del propio manifiesto.
+
+\begin{description}
+\item[\campo{conteos_comunales.csv}] Una fila por \campo{comuna}, \campo{indicador} y \campo{tramo}. Los enteros \campo{validas} y \campo{positivas} corresponden a $N$ y $A$. Los dos archivos se localizan con el manifiesto. La auditoría local añade $E$ en \campo{conteos.csv}.
+\item[\campo{respuesta_urbana.csv}] Una fila por \campo{corte} e \campo{indicador}. \campo{elegibles}, \campo{validas}, \campo{positivas} y \campo{sin_respuesta_interpretable} son $E,N,A,E-N$. \campo{minimo_pct} y \campo{maximo_pct} expresan los extremos crudos sobre elegibles.
+\item[\campo{pesos_referencia.csv}] Una fila por \campo{referencia}, \campo{indicador} y \campo{tramo}. El cociente de \campo{validas_tramo} y \campo{validas_total} da \campo{peso}. Los pesos suman uno dentro de cada indicador ajustado.
+\item[\campo{tasas_por_corte.csv}] Clave \campo{corte}, \campo{comuna}, \campo{indicador} para una ejecución con \campo{referencia_edad} fija. \campo{comuna} admite 1--22 o \campo{urbano}. Además de $N$ y $A$, contiene \campo{cruda_pct}, \campo{ajustada_pct} y \campo{diferencia_pp} (ajustada menos cruda). Son $2\times23\times5=230$ filas. Por corte, \campo{tasas.csv} contiene las 110 tasas comunales.
+\item[\campo{cambios_consecutivos.csv}] Una fila por \campo{desde}, \campo{hasta}, \campo{comuna} e \campo{indicador}. Las columnas inicial y final conservan los porcentajes de ambos cortes. \campo{cambio_crudo_pp} y \campo{cambio_ajustado_pp} restan el inicial al final. En este estudio hay 115 filas.
+\item[\campo{cobertura.csv}] En \campo{resultados/historico/} hay una fila por corte con el total de filas del archivo, urbanas asignables, rurales, comunas y urbanas sin edad interpretable. En la salida local de la auditoría, el archivo del mismo nombre contiene un desglose por comuna.
+\item[\campo{clasificacion_urbana.csv}] Una fila por \campo{corte} y \campo{grupo}. \campo{filas} cuenta registros del grupo y \campo{clasificadas} es el total válido común. \campo{pct} es $100$ veces su cociente. Se dispone de cuatro filas para mayo de 2026.
+\end{description}
+Para unir las tablas, se conservan el periodo y las claves de la unidad analizada. El agregado \campo{urbano} ya incluye las 22 comunas. El directorio \campo{resultados/historico/} es la referencia del informe para las comparaciones entre fechas.
+
+\clearpage
+\subsection*{Tablas de componentes, distancias y particiones}
+\textbf{Dentro de cada corte.} El directorio \campo{resultados/historico/AAAA-MM/} identifica el periodo. \campo{escenario} toma los valores \campo{crudo} o \campo{ajustado}; \campo{componente} se numera desde uno.
+\begin{description}
+\item[\campo{pca_escalas.csv} y \campo{pca_comunas.csv}] Por indicador, la primera tabla registra el centro crudo, la escala muestral en pp y la marca de inclusión. La segunda enumera las comunas con su marca \campo{incluida}.
+\item[\campo{pca_espectro.csv}] Por escenario y componente, \campo{valor_singular}, \campo{varianza} y \campo{varianza_explicada_pct} corresponden a $\sigma_k$, $\lambda_k$ y $v_k$.
+\item[\campo{pca_coeficientes.csv} y \campo{pca_coordenadas.csv}] Una tabla asigna a cada indicador su \campo{coeficiente} por eje. La otra asigna una \campo{coordenada} a cada comuna por eje. Ambas incluyen el escenario.
+\item[\campo{pca_reconstruccion.csv}] Por escenario, \campo{rango} e indicador, \campo{error_absoluto_medio_pp} cuantifica el error de recuperar el porcentaje con uno o dos componentes.
+\item[\campo{distancias.csv} y \campo{vecinos.csv}] La primera contiene un par distinto de comunas por fila, con distancias \campo{cruda} y \campo{ajustada}. La segunda registra los conjuntos de vecinas mínimas y \campo{conserva_conjunto} (1 si son iguales). Una barra vertical separa vecinas empatadas. \campo{proximidad.json} resume pares, comunas, correlación y coincidencias.
+\end{description}
+\textbf{Entre escenarios y cortes.} En \campo{resultados/historico/}, \campo{resumen_pca.csv} reúne varianza explicada, número de pares, correlación y vecinas conservadas. Las columnas de proximidad comparan dos escenarios y se repiten en las dos filas del mismo corte.
+\begin{description}
+\item[\campo{ward_modelos.csv}] Clave \campo{corte}, \campo{escenario}, \campo{k}. Registra silueta, tamaños separados por barra vertical en orden de etiqueta, marca \campo{seleccionado} y \campo{estado}. Hay 12 candidatos.
+\item[\campo{ward_grupos.csv}] La clave anterior más \campo{comuna} identifica su etiqueta \campo{grupo}. Las 264 filas incluyen todas las particiones candidatas. El identificador del grupo es local a la partición.
+\item[\campo{ward_sensibilidad.csv}] Añade \campo{tipo_retiro} (comuna o indicador) y \campo{retiro}. \campo{ari_k_fijo} compara las asignaciones sobre \campo{comunas_comunes}. La tabla guarda también el $k$ que gana tras el retiro y si el $k$ evaluado había ganado originalmente.
+\item[\campo{ward_concordancia.csv}] Compara las particiones identificadas por corte y escenario A y B. El \campo{criterio} distingue \campo{k_fijo} de \campo{maxima_silueta}. \campo{k_a}, \campo{k_b} y \campo{comunas_comunes} identifican el soporte del \campo{ari}.
+\end{description}
+
+\clearpage
+\section{Código del análisis y verificación}\label{an:codigo}
+\subsection*{De los códigos personales a las tasas}
+Los listados numerados se leen directamente de los módulos Python al compilar el PDF. La numeración corresponde a las líneas de los archivos de esta versión. El fragmento siguiente de \campo{scripts/auditar.py} muestra por qué una respuesta educativa indeterminada incrementa los elegibles pero queda fuera de las válidas.
+\lstinputlisting[style=codigo,firstline=60,lastline=70,firstnumber=60]{../scripts/auditar.py}
+\lstinputlisting[style=codigo,firstline=83,lastline=87,firstnumber=83]{../scripts/auditar.py}
+En \campo{scripts/comparar.py}, \campo{referencia} aporta los conteos de 2024 para los pesos y \campo{conteos} aporta las respuestas del corte evaluado. El objeto \campo{Tasa} guarda por separado los conteos enteros y los porcentajes sin redondear.
+\lstinputlisting[style=codigo,firstline=44,lastline=66,firstnumber=44]{../scripts/comparar.py}
+\nota{La condición de la línea 62 verifica tanto el soporte de los pesos como los denominadores propios de la comuna. \campo{None} se exporta como un campo vacío.}
+
+\clearpage
+\subsection*{Del perfil al plano y a los grupos}
+La matriz tridimensional \campo{x} tiene índices de comuna, indicador y escenario. En \campo{scripts/perfiles.py}, el índice cero de la última dimensión designa el escenario crudo. Esta función de descomposición se usa tanto en los resultados principales como en las repeticiones por exclusión.
+\lstinputlisting[style=codigo,firstline=64,lastline=72,firstnumber=64]{../scripts/perfiles.py}
+En \campo{scripts/agrupamiento.py} se comprueba el rango numérico antes de formar el árbol. Las distancias de Ward y la silueta se calculan sobre el mismo plano. Las etiquetas se vuelven a numerar según la primera aparición de cada grupo entre las comunas ordenadas.
+\lstinputlisting[style=codigo,firstline=24,lastline=44,firstnumber=24]{../scripts/agrupamiento.py}
+\lstinputlisting[style=codigo,firstline=47,lastline=55,firstnumber=47]{../scripts/agrupamiento.py}
+\nota{La intersección de claves de la línea 52 alinea las comunas por identificador aun si sus filas cambian de orden. El ARI admite permutaciones de los nombres de grupo.}
+
+\clearpage
+\subsection*{Comprobación independiente y comandos de reproducción}
+El archivo \campo{informe/verificar_ejemplo.py} recalcula los porcentajes educativos de la comuna 1 para cada corte del manifiesto. Usa la biblioteca estándar de Python y fracciones exactas para las tasas y los pesos. La comparación final con \campo{tasas_por_corte.csv} admite una diferencia absoluta de $10^{-10}$ pp al pasar a coma flotante.
+\lstinputlisting[style=codigo,firstline=22,lastline=41,firstnumber=22]{verificar_ejemplo.py}
+\textbf{Ejecución.} Desde la raíz del repositorio, con Python 3.12 y las dependencias de \campo{requirements.txt}, estos comandos recalculan el ejemplo, regeneran las salidas en \campo{salidas_locales/historico/} y comprueban los métodos. El último recompila el documento con Tectonic usando las figuras almacenadas en \campo{resultados/historico/}.
+\begin{lstlisting}[style=codigo,language={},numbers=none]
+python informe/verificar_ejemplo.py
+python -m scripts.historico fuentes/cortes.csv --referencia 2024-12
+python -m unittest discover -s tests -v
+tectonic informe/sisben.tex
+\end{lstlisting}
+\textbf{Salida del primer comando.}
+\begin{lstlisting}[style=codigo,language={},numbers=none]
+2024-12  cruda=44.7329  ajustada=44.4383
+2026-05  cruda=50.2958  ajustada=51.6465
+\end{lstlisting}
+\nota{Las pruebas cubren códigos y universos, celdas vacías, referencia etaria fija, reconstrucción del PCA, empates en vecindad, rango insuficiente y concordancia de particiones con etiquetas permutadas.}
+
+\clearpage
+\section{Inventario de campos de los archivos personales}\label{an:inventario}
+Los números indican la posición de la columna, contando desde uno, en los CSV de diciembre de 2024 y mayo de 2026. Un guion indica que el encabezado está ausente en ese corte. Hay 95 encabezados comunes, 43 columnas exclusivas de 2024 (incluido el índice sin nombre) y 29 exclusivas de 2026. La tabla permite localizar los 167 campos distintos y cotejarlos con los diccionarios oficiales del anexo~\ref{an:datos}.
+
+Las descripciones resumen el significado documentado. Para los campos ajenos al análisis se indica el tema medido; sus categorías de respuesta, periodos de recuerdo y saltos se consultan en el cuestionario de cada fuente. En particular, los prefijos \campo{ind_}, \campo{num_} y \campo{vlr_} identifican con frecuencia una respuesta codificada, un conteo y un monto, respectivamente. Los dominios empleados en los cálculos se especifican individualmente en el diccionario analítico.
+\input{inventario_campos}

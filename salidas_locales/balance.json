@@ -1,0 +1,17 @@
+{
+  "estudio": "ASC-DAP-AESIV-2026",
+  "recurso": 1909,
+  "archivo": "Sisben_2026_anonimizada.csv",
+  "sha256": "c5780ba8e4b5b655e267df335e8fbd9b6b8802cc391b15b392642705d11b4754",
+  "bytes": 381615548,
+  "filas": 1220843,
+  "columnas": 124,
+  "balance": {
+    "urbana_asignable": 1172638,
+    "rural": 48205,
+    "geografia_faltante": 0,
+    "geografia_inconsistente": 0
+  },
+  "comunas_con_filas": 22,
+  "urbanos_sin_edad_interpretable": 0
+}

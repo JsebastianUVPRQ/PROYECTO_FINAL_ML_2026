@@ -1,0 +1,19 @@
+{
+  "estudio": "ASC-DAP-AESIV-2024",
+  "catalogo_amda": 122,
+  "recurso": 1836,
+  "corte": "2024-12",
+  "archivo": "Sisben_anonimizada_2024.zip",
+  "sha256": "678ab3617a87bb2e0f04d797f277142a52aa031ecf1bf02e6c6a9290ed7452e0",
+  "bytes": 37938501,
+  "filas": 1178807,
+  "columnas": 138,
+  "balance": {
+    "urbana_asignable": 1132598,
+    "rural": 46209,
+    "geografia_faltante": 0,
+    "geografia_inconsistente": 0
+  },
+  "comunas_con_filas": 22,
+  "urbanos_sin_edad_interpretable": 11
+}

@@ -1,0 +1,7670 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<codeBook version="1.2.2" ID="ASC-DAP-AESIV-2022" xml-lang="en" xmlns="http://www.icpsr.umich.edu/DDI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.icpsr.umich.edu/DDI http://www.icpsr.umich.edu/DDI/Version1-2-2.xsd">
+  <docDscr>
+    <citation>
+      <titlStmt>
+        <titl>
+          AES_2022
+        </titl>
+        <IDNo>
+          COL-ASC-DAP-2022
+        </IDNo>
+      </titlStmt>
+      <prodStmt>
+        <producer abbr="CPGS" affiliation="Departamento Administrativo de Planeación" role="Socióloga">
+          Claudia Patricia García Saavedra
+        </producer>
+        <producer abbr="JSDB" affiliation="Departamento Administrativo de Planeación" role="Estadístico">
+          Juan Sebastián Díaz Bejarano
+        </producer>
+        <prodDate date="2022-12-20">
+          2022-12-20
+        </prodDate>
+        <software version="4.0.10" date="2018-05-02">
+          Nesstar Publisher
+        </software>
+      </prodStmt>
+      <verStmt>
+        <version type="Versión 2 (20 de diciembre de 2022)"/>
+      </verStmt>
+    </citation>
+  </docDscr>
+  <stdyDscr>
+    <citation>
+      <titlStmt>
+        <titl>
+          Análisis Estadístico del Sisbén IV en el Distrito de Santiago de Cali
+        </titl>
+        <subTitl>
+          Sisbén IV
+        </subTitl>
+        <altTitl>
+          AESIV
+        </altTitl>
+        <parTitl>
+          Statistical Analysis of Sisbén IV in the District of Santiago de Cali
+        </parTitl>
+        <IDNo>
+          ASC-DAP-AESIV-2022
+        </IDNo>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty affiliation="Subdirección de Desarrollo Integral - Departamento Administrativo de Planeación">
+          Diana Maria Perilla Galvis
+        </AuthEnty>
+        <AuthEnty affiliation="Subdirección de Desarrollo Integral - Departamento Administrativo de Planeación">
+          Victor Andrés Sandoval Ávila
+        </AuthEnty>
+      </rspStmt>
+      <prodStmt>
+        <software version="4.0.10" date="2018-05-02">
+          Nesstar Publisher
+        </software>
+      </prodStmt>
+      <distStmt>
+        <contact affiliation="Departamento Administrativo de Planeación" email="diana.perilla@cali.gov.co">
+          Diana María Perilla Galvis
+        </contact>
+        <contact affiliation="Departamento Administrativo de Planeación" email="victor.sandoval@cali.gov.co">
+          Victor Andrés Sandoval Ávila
+        </contact>
+      </distStmt>
+      <serStmt>
+        <serName>
+          Registros administrativos, otros (ad/oth]
+        </serName>
+        <serInfo>
+          <![CDATA[a) Antecedentes
+
+Desde la mitad de la década de los 90s en Colombia el Sisbén ha sido una herramienta para brindar información estadística, con el objetivo esencial de que la administración pública desarrolle la planificación del gasto y formule programas para atender la demanda de servicios sociales a la población más vulnerable. Es así, como en 1994 se introduce el Sisbén como uno de los instrumentos de focalización para seleccionar los potenciales beneficiarios de los programas sociales. En el CONPES SOCIAL 022 de 1994 se establece que “a partir de 1994, los municipios y distritos deberán focalizar la totalidad de los recursos de educación, salud, vivienda y agua potable en las áreas geográficas con concentración de población pobre y vulnerable”.
+
+Es así, como desde su inicio el Sisbén ha tenido como finalidad caracterizar las necesidades de la población, presentando evolución a través del tiempo, producto de las diferentes metodologías y enfoques, recopilando información, la cual posterior a su análisis se convierte en un insumo para la toma de decisiones de los entes territoriales. Cada versión del Sisbén, tiene como principio abordar las variables sociodemográficas que más se ajusten a los parámetros del Estado para la medición de la pobreza y a los lineamientos que den lugar a entender las realidades locales. 
+De acuerdo al Departamento Nacional de Planeación, la primera versión del Sisbén (Sisbén I) se implementó en varios municipios a partir de 1995. Más tarde, el CONPES SOCIAL 040 de 1997, definió claramente el Sisbén como el instrumento de focalización individual, estipulando que éste “debería usarse en general para todos los programas de gasto social que impliquen subsidio a la demanda” (Departamento Nacional de Planeación, 2008).
+
+Por su parte, Sisbén II se interpretó como una medida de estándar de vida, de bienes y servicios seleccionados dando cuenta de los funcionamientos y capacidades de los individuos. Las modificaciones que originaron la segunda versión del Sisbén responden a la evaluación de la primera versión del indicador realizada por el DNP en el año 2003, la cual recomendó la exclusión de variables debido a la facilidad de manipulación, la baja capacidad discriminatoria, la rápida desactualización y la falta de estabilidad (Departamento Nacional de Planeación, 2008). El Sisbén en sus dos versiones iniciales, representa un indicador cardinal que asigna valores entre cero y cien según las condiciones de vida del hogar (recursos económicos cuando se trata del Sisbén I o el estándar de vida en el caso del Sisbén II). Y el Sisbén III mantenía el enfoque del Sisbén II, pero empezó a realizar cortes por programas sociales.  
+
+En el 2016, por medio del CONPES 3877 se establecen los lineamientos para la versión Sisbén IV, que combina el enfoque de ingresos con el de calidad de vida y define una clasificación de 4 grupos con sus respectivos subgrupos: i) población en pobreza extrema, ii) población en pobreza moderada, iii) población en riesgo de caer en la pobreza (vulnerable) y  iv) población no pobre ni vulnerable. El ordenamiento se realiza para los 32 departamentos de Colombia, desagregado por zona urbana y rural. Además, permite calcular el Índice de Pobreza Multidimensional (IPM).
+
+La experiencia adquirida con el Sisbén, sumado a las nuevas lógicas y dinámicas socioeconómicas, así como, al desarrollo y avance tecnológico; ha permitido ir perfeccionando las metodologías para la recopilación de la información y su respectivo procesamiento. Y de esta manera mejorar la calidad y oportunidad de la información, para la toma de decisiones en la gestión y planificación de la gestión pública. 
+
+El Sisbén IV tiene un cambio sustancial de enfoque. Se pasa de un enfoque centrado en las condiciones de vida a un enfoque que permite aproximarse a la capacidad de generar ingresos de los hogares, y a sus condiciones de vida, así como a las condiciones de su entorno. Otro cambio del nuevo Sisbén está en la recolección de información, pues pasa de papel a dispositivos móviles de captura (dispositivos celulares acondicionados con software específico para Sisbén). Esto permitirá aumentar la calidad de la información suministrada por los hogares. (Sisbén Abecé, s.f.).
+
+b) Referentes internacionales
+
+A nivel internacional se pueden encontrar los siguientes sistemas de identificación de población pobre y/o vulnerable, los cuales buscan cumplir funciones similares. 
+
+-El Sistema de Identificación de la Población Objetivo (SIPO) en Costa Rica
+
+Es un sistema de focalización de prueba proxy-means que permite el uso de tres métodos para medir la pobreza, para calificar a las personas y familias objeto y destinatarias de los programas y proyectos sociales. La ficha de información social (FIS), es el formato de información utilizado por el SIPO para recolectar y registrar los datos básicos de cada familia. La FIS es aplicada en comunidades que han sido seleccionadas previamente de acuerdo con un criterio geográfico. La información es recolectada a través de visitas a los hogares con documentos de apoyo. Una vez que se completa la FIS, se consideran 16 variables a través de un modelo econométrico para obtener una calificación socioeconómica de la familia (proxy-means test) y proceder a analizar dicha información (Banco Mundial, 2005).
+
+-El Sistema de Identificación Nacional Tributario y Social (SINTYS) en Argentina
+
+Es un sistema muy amplio que incluso trasciende la esfera de la política social, considera aspectos tributarios y posee institucionalidad propia. El SINTYS realiza en forma regular y sistemática la integración y pareo de bases de datos de beneficiarios de programas sociales y otras, estos procesamientos se realizan frecuentemente a petición de los propios programas sociales, a quienes se les retorna la información base con un valor agregado de datos adicionales que son relevantes para las estrategias internas de cada programa (Irarrázaval, 2004). 
+
+-La Ficha de Protección Social (FPS, antigua CAS) en Chile
+
+ es el instrumento con el que el gobierno chileno a través del Ministerio de Desarrollo Social identifica a personas y familias vulnerables o que viven en situación de pobreza, para que puedan acceder a beneficios que entrega el Estado, tales como bonos, subsidios preferentes y atenciones de salud. El puntaje de esta ficha se calcula mediante una encuesta que entrega información en diversos aspectos como el número de integrantes del grupo familiar, la edad, la escolaridad, los ingresos y la salud, entre otros.]]>
+        </serInfo>
+      </serStmt>
+      <holdings>
+        Personas residentes habituales del hogar en el Distrito de Santiago de Cali.
+      </holdings>
+      <notes>
+        <![CDATA[a) Objetivo General
+
+Producir información estadística del Sisbén IV en el Distrito de Santiago de Cali, que sirva como insumo para la formulación de programas, planes y políticas públicas focalizadas a la asignación de recursos a la población pobre y vulnerable. 
+
+b) Objetivos específicos
+
+Caracterizar la población encuestada en aspectos de tipo sociodemográfico, educativo, salud y ocupación.
+Describir las características de las unidades de vivienda donde habita la población encuestada.
+Obtener información sobre los hogares identificados por el Sisbén IV, así como, las características principales de los jefes de hogar.
+Suministrar información estadística de las variables que mide el Sisbén tanto para el total del distrito, como desagregado por: zona, comuna, corregimiento, barrio y vereda.
+Publicar cifras oficiales sobre los principales ejes temáticos para la realización de cálculos y estimaciones.]]>
+      </notes>
+    </citation>
+    <stdyInfo>
+      <subject>
+        <topcClas vocab="CESSDA">
+          Empleo [3.1]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Desempleo [3.5]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Condiciones de trabajo [3.6]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Formación profesional [6.7]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Cuidados de los niños, planificación familiara y aborto [8.2]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Enfermedades específicas y estado de salud [8.9]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Vivienda [10.1]
+        </topcClas>
+        <topcClas vocab="CESSDA">
+          Fertilidad [14.2]
+        </topcClas>
+      </subject>
+      <abstract>
+        <![CDATA[El Sisbén es uno de los instrumentos de identificación de la población pobre y vulnerable que utiliza el Estado para asignar el gasto social. El índice Sisbén se construye con base en la información obtenida a través de la aplicación de un cuestionario a los hogares (ficha de caracterización socioeconómica), mediante el cual se conocen las características de vivienda, habitabilidad y demás condiciones socioeconómicas y de calidad de vida de los hogares, y cada uno de sus miembros. (DNP, 2021)
+
+Dicho instrumento está bajo la coordinación del Departamento Nacional de Planeación (DNP), los alcaldes de todo el país son responsables de la administración y uso del Sisbén en sus municipios y distritos. En consecuencia, son competencias del distrito: i) Actualizar, operar y administrar el Sisbén; ii) Propiciar la participación, control y vigilancia; iii) Evaluar y analizar la información; iv) Administrar las bases de datos para programas sociales; v) Entregar las bases de datos al departamento; vi) Entregar las bases de datos al DNP para su certificación y validación.
+
+Para el caso de Santiago de Cali, dicha competencia se establece en el Decreto 516 de 2016 “Por el cual se determina la estructura de la Administración Central y las funciones de sus dependencias" y en el Plan de Desarrollo 2020-2023 “Cali, Unida por la Vida” en la Dimensión 4. Cali, Gobierno Incluyente, Línea Estratégica: Gobierno Inteligente, Programa: Gestión de Información Estadística y Geográfica para la Evaluación de Resultados, Indicador de Producto Solicitudes de encuesta Sisbén, atendidas 95%, el cual está a cargo de la Subdirecciòn de Desarrollo Integral. 
+
+En resumen, el objetivo de esta operación estadística es utilizar técnicas estadísticas y metodologías que permitan identificar y ordenar a la población del Distrito Santiago de Cali, para la selección y asignación de subsidios y beneficios por parte de las entidades y programas, con base en las condiciones socioeconómicas identificadas y debidamente registradas.]]>
+      </abstract>
+      <sumDscr>
+        <timePrd date="2019-02-06" event="start" cycle="Continuo"/>
+        <timePrd date="2019-12-30" event="end" cycle="Continuo"/>
+        <collDate date="2019-01-06" event="start" cycle="Continuo"/>
+        <collDate date="2019" event="end" cycle="Continuo"/>
+        <nation abbr="COL">
+          COLOMBIA
+        </nation>
+        <geogCover>
+          La cobertura para el análisis desarrollado por la Alcaldía de Santiago de Cali es a nivel urbano y rural.
+        </geogCover>
+        <geogUnit>
+          La desagregación es a nivel de comunas, corregimientos, barrios y veredas.
+        </geogUnit>
+        <anlyUnit>
+          <![CDATA[a) Unidad de observación 
+La unidad de observación está constituida por viviendas, personas y hogares.
+
+b) Unidad de análisis
+La unidad de análisis corresponde a las viviendas, hogares y personas. El instrumento no se aplica en lugares especiales de alojamiento (LEA).
+
+c) Unidad muestral: No corresponde al ser un registro administrativo.]]>
+        </anlyUnit>
+        <universe>
+          <![CDATA[El universo de estudio del Sisbén IV se conforma mediante dos fases: La primera, denominada fase de barrido, se realiza en la totalidad del Distrito de Santiago de Cali en un periodo de tiempo limitado cada vez que se implementa una nueva versión del Sisbén. La segunda es la fase de demanda, que opera una vez ha terminado el barrido. Cabe aclarar que en cualquier caso, la aplicación de la encuesta es totalmente voluntaria para los hogares.
+
+· Fase de barrido: En la fase de barrido se realizaron encuestas de manera masiva y por oferta, es decir, donde los encuestadores de cada municipio buscaron a los hogares para ofrecerles la aplicación de la encuesta Sisbén. A partir de esta información, se construyó el archivo inicial de los potenciales beneficiarios de programas sociales.
+
+· Fase de demanda: En esta fase, son las personas quienes solicitan ante la oficina municipal del Sisbén la aplicación de la encuesta para ingresar a la base de datos, o la actualización de su información.
+
+En Sisbén IV la base de datos es dinámica y centralizada lo cual permite el reporte constante de novedades; además de la interoperabilidad con otras bases para una mejor calidad de la información.
+
+Cabe resaltar que la anterior información del universo de estudio se obtuvo a partir del Departamento Nacional de Planeación en su catálogo de datos abiertos (ANDA).]]>
+        </universe>
+        <dataKind>
+          Operación estadística basada en registros administrativos (adm)
+        </dataKind>
+      </sumDscr>
+      <notes>
+        La información es presentada en las siguientes temáticas: Población, Salud y Fecundidad, Educación, Vivienda, Ocupación e ingresos.
+      </notes>
+    </stdyInfo>
+    <method>
+      <dataColl>
+        <dataCollector abbr="DAP" affiliation="Alcaldía Distrital de Santiago de Cali">
+          Departamento Administrativo de Planeación
+        </dataCollector>
+        <collMode>
+          Entrevista personal asistida con DMC (dispositivo móvil de captura)
+        </collMode>
+        <resInstru>
+          <![CDATA[El formulario está conformado por ocho (8) secciones, las cuales se describen a continuación.
+
+-Sección A: Identificación
+-Sección B: Datos de vivienda
+-Sección C: Datos de hogar
+-Sección D: Antecedentes sociodemográficos
+-Sección E: Salud y fecundidad
+-Sección F: Atención a menores de 5 años
+-Sección G: Educación
+-Sección H: Ocupación e ingresos]]>
+        </resInstru>
+        <sources/>
+        <collSitu>
+          <![CDATA[Métodos y mecanismos para la recolección: 
+
+Para el levantamiento de la información se emplearán dispositivos móviles de captura, en los cuales se utilizará un aplicativo que contendrá mallas de validación automáticas que permitirán asegurar la consistencia y calidad de la información desde el origen. Estas mallas se han definido con criterios que evalúan la consistencia de la información recolectada desde el dispositivo móvil (por ejemplo, que la edad reportada por la persona coincida con la calculada por el dispositivo a partir de la fecha de nacimiento). Esto reduce el tiempo de preparación de la información, y aumenta su calidad y consistencia desde la recolección.
+
+Las demás preguntas deben ser leídas textualmente al informante calificado, quien debe ser una persona que reside permanentemente en el hogar, mayor de 18 años que proporciona la información de todos los miembros que lo conforman. Una vez finalizado el trabajo de campo, las fichas llegan al crítico quien se encarga de hacer una verificación de las mismas, en aspectos de completitud y consistencia de la información.]]>
+        </collSitu>
+        <actMin>
+          <![CDATA[Entrenamiento – Sistema de capacitación 
+Durante esta etapa se instruye al personal convocado en el manejo de los manuales de coordinador de campo, enumerador, supervisor, encuestador y crítico, siguiendo las definiciones, las normas y los procedimientos establecidos en ellos.
+
+Una descripción más detallada de este proceso puede ser consultada en el manual operativo del Sisbén IV, desarrollado por el DNP en el año 2021, disponible para su consulta y descarga en la página web del Archivo Municipal de Datos de Santiago de Cali.
+ 
+Actividades preparatorias
+
+Según los establecido en el Manual del Usuario Sisbén IV, los municipios y/o distritos, deben designar un Administrador y según su capacidad administrativa y financiera pueden disponer de personal adicional, para lo cual se recomienda que esté conformado de la siguiente manera: i) Administrador del Sisbén ii) Equipo encargado de atender las solicitudes iii) Encuestadores 
+
+La administración del Sisbén, en conjunto con el equipo de coordinadores de campo, revisarán la manera de optimizar tiempo, junto con la logística para llevar a cabo el trabajo de campo.
+
+• Es necesario establecer que efectivamente cada miembro del equipo cuente con los elementos distintivos: chaleco y carné de identificación, su uso no es opcional.
+• Se verifica la disponibilidad del soporte logístico que se requiera para los desplazamientos.
+• Llevar a cabo la coordinación interinstitucional para que las entidades o dependencias trabajen unidas, según contexto municipal y regional.
+• Se deben sincronizar los DMC.
+• Verificar que la batería de los DMC cuente con carga de energía suficiente.
+• Disponer de carta de presentación y entregarla en cada uno de los hogares en los que se aplica la encuesta.]]>
+        </actMin>
+        <cleanOps>
+          <![CDATA[Transmisión de datos:
+
+Para la aplicación de las encuestas del Sisbén IV, el DNP desarrolló un aplicativo (SisbénApp) especialmente diseñado para capturar la información de las preguntas contenidas en la ficha de Caracterización Socioeconómica, a partir de las respuestas que el informante calificado del hogar suministre al encuestador. La aplicación solo desplegará las preguntas de conformidad con el desarrollo de la encuesta, y las mallas de validación diseñadas para garantizar la consistencia y calidad de la encuesta.
+
+La utilización del DMC le permite al supervisor llevar a cabo las siguientes actividades:
+• Dar apertura a las encuestas en cabeceras municipales.
+• Realizar backups.
+• Efectuar control de cobertura del operativo.
+• Controlar ubicación en terreno de la aplicación de encuestas.
+• Sincronizar el DMC y obtener georreferenciación, entre otros aspectos.
+• Asignar unidades de cobertura para el diligenciamiento de encuestas.]]>
+        </cleanOps>
+      </dataColl>
+      <notes>
+        <![CDATA[a) Control de cobertura
+
+El Sisbén IV ha representado una oportunidad para hacer uso de herramientas de Big Data e innovar en la generación de datos; en este aspecto, se destaca el ejercicio de “Análisis de vecinos cercanos”, una herramienta de aprendizaje automático que puede ser útil en el ejercicio de casos de verificación, pues, dado que el Sisbén IV permite la georreferenciación de los hogares encuestados, se puede verificar la información de servicios públicos, y de esta forma encontrar datos atípicos, susceptibles de ser verificables en el territorio. Si en un barrio o localidad todos tienen servicio de alcantarillado, por ejemplo, sería atípico que un hogar no tuviese acceso al servicio, lo cual requeriría una visita a la vivienda para verificar la información reportada en la ficha socioeconómica del Sisbén.
+
+Para lograr el objetivo de contar con información congruente a nivel de hogares, pues se podrán hacer validaciones en sitio ante inconsistencias, por ejemplo, en temas concernientes a vivienda. Esta verificación consiste en que un representante del Sisbén se debe acercar a una determinada vivienda para revisar y contrastar la información que aparece en la ficha socioeconómica reportada con las condiciones actuales del hogar.
+
+b) Consolidación de archivos
+
+La base municipal del Sisbén IV se va consolidando con las encuestas que han sido digitadas y que han cumplido diferentes filtros y verificaciones con herramientas como la malla de validación, autorización de inconsistencias, autorización de duplicidades eventuales. 
+
+Dicha base es enviada al DNP periódicamente y es la Alcaldía de Cali la encargada de realizar una revisión exhaustiva y hacer cruces con otras bases de datos de entidades nacionales, en su mayoría de registros administrativos. Como resultado de este proceso algunos registros son suspendidos y otros eliminados de la base de datos cuando se confirma que hay personas fallecidas, con altos ingresos o que han reportado cambios en el tipo de unidad de vivienda sin evidencia alguna. Así pues, la base certificada es la resultante del proceso de depuración mencionado. 
+
+Es importante recalcar, que el DNP realizará el proceso de validación de consistencia de la información, de acuerdo con los controles de calidad de los datos y el resultado de cruces con fuentes externas a las solicitudes recibidas, dentro de los términos establecidos en la Resolución 553 de 4 de marzo de 2021.]]>
+      </notes>
+      <anlyInfo>
+        <EstSmpErr>
+          <![CDATA[a) Codificación calidad de los datos
+
+Como ya se mencionó en el apartado 4.4.8 Normas, especificaciones o reglas de validación, consistencia e imputación, los criterios para llevar a cabo la revisión y verificación de la validez y consistencia de la información registrada en la encuesta se encuentran descritos en el Manual del crítico Sisbén, que puede descargarse en los materiales que se complementan en esta operación estadística.
+
+Cabe mencionar que, para garantizar la confidencialidad y reserva de información personal de la población encuestada, son descartadas de la base de datos, variables como: dirección, teléfono, fecha de nacimiento, nombres, apellidos y número de identificación, en conformidad con el proceso de anonimización, garantizando que ninguno de los individuos pueda ser identificado, dicho esto de otro modo, imposibilitando la asociación de los datos con alguna persona en específico. 
+
+b) Mecanismos para el control de calidad
+
+Los resultados obtenidos siempre se comparan con los conseguidos con la base de datos Sisbén del año inmediatamente anterior, revisando así la coherencia entre los mismos y la concordancia de los resultados respecto a los objetivos planteados al inicio de la operación estadística basada en registros administrativos. 
+
+Igualmente, la base de datos certificada es sometida a un proceso de validación de información de localización geográfica, dicho proceso es importante ya que los análisis de la información se necesitan desagregados por comunas, corregimientos, barrios y veredas, requiriendo así una adecuada georreferenciación. Este proceso de validación se realiza mediante un cruce de información entre la base certificada y depurada del año anterior versus la del año en estudio, se sacan las fichas que presentan inconsistencias y se procede a revisarlas una a una, al fin de encontrar el error y hacer la corrección del registro de manera individual; dos instrumentos útiles para este proceso son: la herramienta de Infraestructura de Datos Espaciales de Santiago de Cali (IDESC), con su geovisor que permite a partir de la dirección de la vivienda conocer la comuna y el barrio correspondiente a esa vivienda habitada por la persona encuestada en el Sisbén, y el listado con códigos DANE, donde se encuentran los sectores, secciones, manzanas, comunas, códigos DAPM y nombres de los barrios del municipio, los cuales también permiten revisar los registros a fin de encontrar incoherencias y corregirlas.
+
+En algunas de las demás variables también se detectan ciertos datos inconsistentes o valores atípicos. Ante tales situaciones se procede a realizar filtros con el fin de ubicar los registros que presentan dichos problemas, se analiza la información que brindan las demás variables para el mismo individuo o, en otros casos, la información de los demás miembros del hogar y a partir de esta revisión se hace la corrección que se estime pertinente. En este punto es importante aclarar que hay datos atípicos que no es posible corregir ya que no hay manera de verificar su valor verdadero, tal como sucede con variables referentes a total de cuartos. Igualmente, para la variable ingreso se observan algunos valores extremos, muy altos o extremadamente bajos, que se sabe no corresponden a la realidad, pero no se considera pertinente realizar corrección alguna.]]>
+        </EstSmpErr>
+        <dataAppr>
+          <![CDATA[Diseño del plan de pruebas
+
+Según el resumen ejecutivo del Diseño del índice en su tercera versión del DNP (2008), se realizaron un pre-piloto y un piloto en dos fases.
+
+El objetivo del pre-piloto era probar la ficha en lo referente al fraseo y grado de comprensión de las diferentes preguntas por parte de los entrevistadores y encuestados, para identificar aquellas que presentaban un mayor grado de dificultad. En este ejercicio se aplicaron un total de 230 encuestas en Bogotá en tres etapas.
+
+La prueba piloto se desarrolló en dos fases, la primera se orientó a probar el formulario, analizar el fraseo y establecer el rendimiento por encuesta. En la segunda se verificó la efectividad del operativo de campo.
+
+“Para determinar la muestra se realizó una simulación con muestreo aleatorio simple para un error relativo del 1%. Este análisis previo arrojó una muestra de 21468 encuestas, pero luego de la simulación se definió una muestra de 25000 encuestas, 13 mil de las cuales se aplicaron en la primera fase y 12 mil en la segunda.” (Departamento Nacional de Planeación, 2008).]]>
+        </dataAppr>
+      </anlyInfo>
+    </method>
+    <dataAccs>
+      <useStmt>
+        <confDec required="yes">
+          El almacenamiento, el mantenimiento de los datos se hace a través del Departamento Administrativo de Planeación donde se depositan y consolida toda la información.
+        </confDec>
+        <contact affiliation="Alcaldía Distrital de Santiago de Cali" email="diana.perilla@cali.gov.co">
+          Departamento Administrativo de Planeación
+        </contact>
+        <citReq>
+          <![CDATA[ITA DE AUTOR/FUENTE
+
+Se autoriza el uso de la información contenida en esta portal, siempre y cuando se haga la siguiente cita textual: "Fuente: Alcaldía de Santiago de Cali: https://planeacion.cali.gov.co/amda/index.php/amda". Queda en cambio prohibida la copia o reproducción de los datos en cualquier medio electrónico (redes, bases de datos, cd rom, diskettes) que permita la disponibilidad de esta información a múltiples usuarios sin el previo visto bueno de la Alcaldía de Santiago de Cali por medio escrito.]]>
+        </citReq>
+        <conditions>
+          <![CDATA[CONDICIONES DE ACCESO
+
+El acceso a los microdatos anonimizados de uso público es de carácter gratuito y estará disponible en la página Web de la Alcaldía de Santiago de Cali.]]>
+        </conditions>
+      </useStmt>
+      <notes>
+        <![CDATA[a) Marco teórico 
+
+En el documento de la CEPAL, Pizarro Roberto (2001) “Estudios Estadísticos. La vulnerabilidad social y sus desafíos: una mirada desde América Latina” establece que en la década de los 80s en América Latina, se dio lugar a un nuevo “patrón de desarrollo” resultado de la apertura económica mundial, del papel predominante del mercado y del retiro del estado de la dinámica productiva. Lo que conlleva a que “En el ámbito macroeconómico, el manejo equilibrado de las cuentas fiscales y el control riguroso de la oferta monetaria alcanzaron prioridad en la política pública. En el plano social, las políticas universales abrieron paso a la focalización de los recursos públicos, al mismo tiempo que se establecieron condiciones legales e institucionales para que el sector privado extendiera sus inversiones hacia la educación, la salud y la previsión social” (pág. 10) 
+
+El nuevo “patrón de desarrollo” se consolidó a finales de la década de los 90, lo que resultó en un crecimiento económico inequitativo, con una concentración de los ingresos y la riqueza, en ciertos sectores; dejando a la mayoría de la poblaciòn en una situación de indefensión y expuestos a la marginalidad, desencadenada por ingresos medios y bajos, principalmente en la zona urbana. Es decir que la nueva lógica económica estableció una brecha significativa entre quienes podían acceder e incrementar sus ingresos y los que se quedaban al margen.  
+
+Posteriormente el autor, hace alusión a que el enfoque de pobreza es limitante puesto que califica de manera descriptiva ciertos atributos de las personas y familias sin tener presente los procesos causales que le dan orígen, Mientras la vulnerabilidad hace referencia al carácter de las estructuras e instituciones económico-sociales y el impacto que provocan en comunidades, familias e individuos en las diversas dimensiones de la vida social. 
+
+Lo que concuerda con las conclusiones del documento Serie Informe Social, Henoch Paulina (2010), “Vulnerabilidad Social. Más Allá de la Pobreza”, al determinar que el indicador de pobreza no logra dar cuenta del fenómeno ya que sólo mide la variable de ingresos de manera estática.  Dejando de lado elementos como la variabilidad de los ingresos de los hogares, la incertidumbre macroeconómica y el alto nivel de deuda de los hogares; dichos aspectos infieren a que los jefes de hogar tomen decisiones erradas que desencadenan en mayor pobreza.  De allí, la necesidad de establecer medidas que hagan frente a dicha situación y que permitan establecer líneas de acción donde el gasto social, se configure en políticas públicas, programas y proyectos, dirigidos a la población objetivo. En este sentido, Raczynski, Dagmar, en “Focalización de Programas Sociales: Lecciones de la experiencia chilena”, define que la focalización permite optimizar el gasto social y llegar a la población que verdaderamente lo requiere, para lo cual es esencial contar con información de calidad. 
+
+“Si se desea focalizar un programa social es indispensable disponer de información fidedigna sobre la realidad que el programa se propone modificar, el mecanismo más eficiente para hacerlo, el tamaño del grupo destinatario y el o los caminos más expeditos para llegar a él. Sin información es difícil focalizar”. (pág. 253)
+
+b) Marco conceptual
+
+A continuación, se relacionan las definiciones centrales de la operación estadística: 
+
+-Cabecera municipal: Delimitación geográfica definida por el DANE para fines estadísticos, alusiva al área geográfica delimitada por el perímetro censal. A su interior se localiza la sede administrativa del municipio, es decir la alcaldía. (DANE, 2018)   
+
+-Centro poblado: se define como una concentración de viviendas contiguas, vecinas o adosadas entre sí, ubicada en el área rural de un municipio. (Departamento Nacional de Planeación, 2009)
+
+-Hogar: está constituido por una persona o un grupo de personas, parientes o no, que ocupan la totalidad o parte de una unidad de vivienda; atienden necesidades básicas con cargo a un presupuesto común y generalmente comparten las comidas (DNP, 2021).
+
+-Jefe del hogar: Es la persona a la que los miembros del hogar identifican como jefe. Para ser considerado como tal por parte de los miembros del hogar, debe haber un reconocimiento, ya sea por razones económicas, de edad o de autoridad. Para efectos de aplicación de la encuesta, la edad mínima del jefe del hogar es de catorce (14) años. (DNP, 2021)
+
+-Lugares especiales de alojamiento (LEA): Edificaciones especiales denominadas lugares especiales de alojamiento (LEA) y no se clasifican como un tipo de vivienda. Los LEA se caracterizan por ser edificaciones en donde vive –duerme– un grupo de personas, por lo general no parientes, que participan de una vida en común por razones de estudio, trabajo, culto religioso, disciplina militar, procesos de rehabilitación carcelaria o carencia de un hogar, entre otras. En los LEA no se aplica la encuesta del Sisbén, técnicamente no permite identificar conceptos tales como vivienda, tipo de vivienda, hogar o jefe de hogar. Se consideran como lugares especiales de alojamiento: Cárcel o centro de rehabilitación penitenciario, centro de rehabilitación no penitenciario, Albergue infantil u orfanato, Asilo de ancianos u hogar geriátrico, Convento, seminario o monasterio, Internado de estudio, Cuartel, guarnición o estación de policía, Campamento de trabajo, Lugar para alojar habitantes de la calle, Casa de lenocinio o prostíbulo, Albergue de desplazados, Albergue de reinsertados.
+
+-Residente habitual: Es la persona que vive en forma permanente o la mayor parte del tiempo en una vivienda, aunque en el momento de aplicar la encuesta esté ausente. (DNP, 2021)
+
+-Rural disperso: Delimitación geográfica definida por el DANE para fines estadísticos, comprendida entre el perímetro censal de las cabeceras municipales y de los centros poblados, y el límite municipal. Se caracteriza por la disposición dispersa de viviendas y de explotaciones agropecuarias existentes en ella. Corresponde al territorio que no forma parte ni de la cabecera municipal (clase 1) ni de los centros poblados (clase 2). Se caracteriza por objetos y elementos relacionados con la agricultura, predios de descanso o recreo, usos mineros o extractivos. El número de unidades residenciales por área es menor a las zonas urbanas. (DANE, 2018)
+
+-Tipología de vivienda: La vivienda se clasifica en casa, apartamento, cuarto, vivienda indígena, u otro tipo de vivienda:
+
+Casa: es una edificación formada por una sola unidad cuyo uso es el de vivienda, con acceso directo desde la vía pública (en ocasiones puede accederse desde senderos y espacios de circulación común). Dispone de sanitario y cocina, los cuales pueden estar o no dentro de la casa.
+
+Apartamento: es una vivienda que hace parte de una edificación mayor en la cual hay, por lo general, otras viviendas. Dispone de los servicios de sanitario y cocina en su interior, y tiene acceso desde la vía pública o a través de pasillos, corredores, escaleras o ascensores.
+
+Cuarto: en general las viviendas tipo cuarto son aquellas que hacen parte de una edificación mayor; tienen acceso directo desde el exterior o por espacios de circulación común como pasillos, patios, zaguanes o corredores; carecen de servicio sanitario y cocina, o tienen solo uno de estos servicios. La vivienda tipo cuarto es diferente de las habitaciones, los dormitorios o las piezas de una vivienda en donde sus residentes entran a ellas por espacios distintos a áreas comunes –como la sala, el comedor u otros dormitorios–por lo tanto, no cumplen la condición de independencia.
+
+Vivienda indígena: edificación conformada por una sola vivienda, construida según las costumbres de cada grupo étnico, conservando la estructura tradicional sin importar los materiales con que está construida. Según el grupo étnico y la región la vivienda indígena puede recibir diferentes nombres como bohío, tambo, o choza.
+
+Otro tipo de vivienda: es un espacio adaptado para vivienda y en donde en el momento de la encuesta habitan personas. Generalmente carece de sanitario y cocina. Se consideran parte de esta categoría los vagones de trenes, los contenedores, las embarcaciones, las carpas, las cuevas, los puentes, casetas, entre otros.
+
+- Vivienda: Es una unidad o espacio independiente y separado, habitado o destinado a ser habitado por una o más personas:
+
+ Es independiente porque tiene acceso directo desde la vía pública a través de caminos, senderos o espacios de circulación común, y las personas que la habitan pueden entrar y salir de ella sin pasar por áreas de uso exclusivo de otra vivienda como la sala, el comedor, la cocina, los dormitorios, los cuartos de estudio y/o de costura.
+
+Es separada porque tiene muros, paredes, tapias u otro tipo de separación fija, que permite diferenciarla de otras viviendas o espacios. (DNP, 2021).
+
+c) Marco legal
+
+En marco del Estado Social de Derecho adoptado formalmente a partir de la Constitución Política de 1991, se aborda la discusión acerca de la focalización del gasto público social, y su avance en implementación se desarrolla conforme a los lineamientos de diferentes Documentos Conpes Sociales, en los cuales se ha definido el SISBÉN como el principal mecanismo de identificación de los potenciales beneficiarios de los programas sociales a nivel nacional. Por su estructura, este instrumento es utilizado tanto por las entidades del orden nacional como territorial, con el fin de realizar los procesos de selección y asignación de subsidios y de cupos en programas sociales y de promoción social (Departamento Nacional de Planeación, 2011).
+
+El Conpes social 055 de 2001, recomendó la promoción y optimización en la utilización del Sisbén para todos los programas públicos que involucren subsidios o requieran identificar a grupos específicos de población para el desarrollo de programas sociales. En el 2006 con la aprobación del CONPES Social 100 “Lineamientos para la focalización del gasto público social”, el Departamento Nacional de Planeación solicitó, evaluar las metodologías de los instrumentos de focalización de su competencia e implementar acciones que garanticen su actualización, aplicación y administración transparente (Departamento Nacional de Planeación, 2011).
+
+Se destaca también el artículo 24 de la Ley 1176 de 2007, el cual sustenta la necesidad de considerar en los instrumentos de focalización, elementos asociados a la vulnerabilidad y el uso adecuado de los mismos. Y la Ley Estatutaria 1266 de 2008, por la cual se dictan las disposiciones generales del hábeas data y se regula el manejo de la información contenida en la base de datos personales, en especial la financiera, crediticia, comercial, de servicios y la proveniente de terceros países y se dictan otras disposiciones (República de Colombia, 2008).
+
+Se resaltan además los decretos 4816 de 2008 y 1192 de 2010, el primero de ellos referente a los instrumentos de focalización del gasto social, su aplicación, los principios orientadores, condiciones de inclusión y exclusión en las bases de datos, funciones del DNP y en particular el Artículo 11, referente a la reserva de la ficha de clasificación, mencionando que: “la ficha de clasificación socioeconómica, en cuanto contenga información alusiva a datos individuales, tiene carácter reservado, y por lo tanto no podrá darse a conocer al público o a las entidades u organismos públicos o privados. Únicamente bajo los convenios o acuerdos de que trata el artículo 9 del presente decreto podrá suministrarse información alusiva a datos individuales, con la garantía de la reserva de la información respectiva” (República de Colombia, 2008). El segundo está relacionado con las fechas de corte para el envío de las bases brutas municipales y distritales del Sisbén y se dictan unas definiciones de bases de datos Sisbén (República de Colombia, 2010).
+
+También se destaca el Decreto 812 de 2020, “Por el cual se crea el Registro Social de Hogares y la Plataforma de Transferencias Monetarias y se dictan otras disposiciones para atender las necesidades de los hogares en situación de pobreza y vulnerabilidad económica en todo el territorio nacional dentro del Estado de Emergencia Económica, Social y Ecológica”. El cual en el Artículo 2. Establece que el Departamento Nacional de Planeación, creará y administrará el Registro Social de Hogares, para actualizar la información socioeconómica de personas y hogares, por medio de registros administrativos y de caracterización de la población, para identificar los criterios de focalización, elegibilidad y permanencia de los beneficiarios de los programas sociales y subsidios a nivel nacional y territorial. 
+
+Por medio de la Resolución 0553 de 2021 “Por la cual se establecen los términos de remisión de novedades del Sisbén IV para validación y publicación por parte del Departamento Nacional de Planeación”.  Decreta en el Artículo 1. Las reglas y criterios para envío y publicación de información certificada, a partir de la vigencia 2021 del Sisbén:  
+
+-Los municipios y distritos son los responsables del registro y trámite de las solicitudes que presenten los ciudadanos en las oficinas del Sisbén del territorio nacional. 
+-Los municipios y distritos deberán garantizar la culminación del trámite de las solicitudes presentadas por los ciudadanos, previo a su remisión al Departamento Nacional de Planeación. 
+-Los municipios y distritos podrán reportar diariamente la información de las solicitudes cuyo trámite haya finalizado correctamente, a través de la herramienta SisbenApp. 
+-El Departamento Nacional de Planeación realizará el proceso de validación de consistencia de la información, de acuerdo con los controles de calidad de los datos y el resultado de cruces con fuentes externas a las solicitudes recibidas. Mediante la herramienta SisbenApp se comunicará al municipio o distrito respectivo el resultado de la validación.
+-Para las solicitudes aceptadas, el Departamento Nacional de Planeación efectuará la publicación de la información de la novedad en la base certificada nacional en un término no superior a seis (6) días hábiles, contados a partir de la fecha de generación de la respuesta automática de aceptación. 
+-Si la solicitud no supera el proceso de validación de los controles de calidad, se comunicarán al municipio o distrito respectivo las inconsistencias detectadas y se dará por finalizado el proceso de validación y publicación. 
+-Las solicitudes o novedades que puedan ser ajustadas por los municipios o distritos, según corresponda, deberán ser reportadas al Departamento Nacional de Planeación mediante la herramienta SisbenApp, para iniciar un nuevo proceso de validación en los términos expuestos en los literales anteriores. 
+-La única información válida y oficial será la que se incluya en la base nacional certificada disponible en la página web del Sisbén.]]>
+      </notes>
+    </dataAccs>
+  </stdyDscr>
+  <fileDscr ID="F1" URI="AES_2022.Nesstar?Index=0&amp;Name=Base anonimizada barrido Dic2019 S-IV">
+    <fileTxt>
+      <fileName>
+        Base anonimizada barrido Dic2019 S-IV.NSDstat
+      </fileName>
+      <fileCont>
+        La base de datos del Sisbén IV contiene información de 664442 registros y 147 variables relacionadas con identificación, datos de la vivienda, del hogar, antecedentes sociodemográficos, salud y fecundidad, atención a menores de 5 años, educación (Personas de 5 años y más), ocupación e ingresos (Persona de 8 años y más). Los datos corresponden al año del 2019.
+      </fileCont>
+      <dimensns>
+        <caseQnty>
+          664642
+        </caseQnty>
+        <varQnty>
+          147
+        </varQnty>
+      </dimensns>
+      <fileType>
+        Nesstar 200801
+      </fileType>
+      <filePlac>
+        Subdirección de Desarrollo Integral - Departamento Administrativo de Planeación
+      </filePlac>
+      <verStmt>
+        <version>
+          Versión 2 (diciembre del 2022)
+        </version>
+      </verStmt>
+    </fileTxt>
+  </fileDscr>
+  <dataDscr>
+    <var ID="V1" name="num_ficha" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ï»¿num_ficha
+      </labl>
+      <valrng>
+        <range min="11280" max="416415"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        11280
+      </sumStat>
+      <sumStat type="max">
+        416415
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V2" name="cod_dpto" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        cod_dpto
+      </labl>
+      <valrng>
+        <range min="76" max="76"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V3" name="cod_mpio" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        cod_mpio
+      </labl>
+      <valrng>
+        <range min="76001" max="76001"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V4" name="Cod_clase" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        Cod_clase
+      </labl>
+      <valrng>
+        <range min="1" max="3"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          652382
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          11774
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          486
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V5" name="tip_vivienda" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_vivienda
+      </labl>
+      <valrng>
+        <range min="1" max="5"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          392981
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          248070
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          23029
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          523
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          39
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V6" name="tip_mat_paredes" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_mat_paredes
+      </labl>
+      <valrng>
+        <range min="1" max="7"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          643973
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          3263
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          1820
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          5162
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          6016
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          4001
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          407
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V7" name="tip_mat_pisos" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_mat_pisos
+      </labl>
+      <valrng>
+        <range min="1" max="6"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          2356
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          424421
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          229620
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          2241
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          5913
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          91
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V8" name="ind_tiene_energia" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_energia
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          660040
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          4602
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V9" name="tip_estrato_energia" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        tip_estrato_energia
+      </labl>
+      <valrng>
+        <range min="0" max="99"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V10" name="ind_tiene_alcantarillado" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_alcantarillado
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          640978
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          23664
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V11" name="ind_tiene_gas" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_gas
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          577990
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          86652
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V12" name="ind_tiene_recoleccion" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_recoleccion
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          652202
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          12440
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V13" name="ind_tiene_acueducto" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_acueducto
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          651877
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          12765
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V14" name="tot_hogares" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tot_hogares
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          478458
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          128719
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          41806
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          10602
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          3336
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          1055
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          312
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          335
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V15" name="tip_estrato_acueducto" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        tip_estrato_acueducto
+      </labl>
+      <valrng>
+        <range min="0" max="99"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V16" name="num_cuartos_vivienda" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_cuartos_vivienda
+      </labl>
+      <valrng>
+        <range min="1" max="15"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          249052
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          190912
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          85123
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          78998
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          33181
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          18766
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          5027
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          1949
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          996
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          323
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          11
+        </catValu>
+        <catStat type="freq">
+          166
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          12
+        </catValu>
+        <catStat type="freq">
+          70
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          32
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          15
+        </catValu>
+        <catStat type="freq">
+          28
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          14
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V17" name="num_hogares_vivienda" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_hogares_vivienda
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          478941
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          128467
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          41673
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          10556
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          3284
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          1055
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          335
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          312
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V18" name="ide_hogar" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ide_hogar
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          573577
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          72276
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          14884
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          2940
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          697
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          199
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          48
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          20
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          1
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V19" name="tip_ocupa_vivienda" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_ocupa_vivienda
+      </labl>
+      <valrng>
+        <range min="1" max="5"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          335716
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          160284
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          127637
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          22940
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          18065
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V20" name="num_cuartos_exclusivos" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_cuartos_exclusivos
+      </labl>
+      <valrng>
+        <range min="0" max="14"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          214927
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          138190
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          128067
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          122113
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          40735
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          13284
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          5796
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          1067
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          267
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          118
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          47
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          10
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          14
+        </catValu>
+        <catStat type="freq">
+          9
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          12
+        </catValu>
+        <catStat type="freq">
+          7
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          11
+        </catValu>
+        <catStat type="freq">
+          5
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V21" name="num_cuartos_dormir" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_cuartos_dormir
+      </labl>
+      <valrng>
+        <range min="0" max="13"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          265012
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          216174
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          126913
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          35720
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          14802
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          4865
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          900
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          136
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          67
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          25
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          18
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          10
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V22" name="num_cuartos_unicos_dormir" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_cuartos_unicos_dormir
+      </labl>
+      <valrng>
+        <range min="0" max="13"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          264132
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          219266
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          121379
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          31392
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          23502
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          3943
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          791
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          121
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          73
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          14
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          10
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V23" name="tip_sanitario" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_sanitario
+      </labl>
+      <valrng>
+        <range min="1" max="5"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          638317
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          14779
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          6245
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          4705
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          596
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V24" name="tip_ubi_sanitario" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_ubi_sanitario
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          649365
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          14681
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          596
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V25" name="tip_uso_sanitario" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_uso_sanitario
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          496274
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          147977
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          19795
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          596
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V26" name="tip_origen_agua" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_origen_agua
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          649571
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          6486
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          1247
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          879
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          1476
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          2516
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          478
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          624
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          1365
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V27" name="ind_agua_llega_7dias" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_agua_llega_7dias
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          637781
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          11790
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          15071
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V28" name="num_dias_llega" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_dias_llega
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          186
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          524
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          8020
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          1134
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          1345
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          581
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          652852
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V29" name="ind_agua_llega_24horas" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_agua_llega_24horas
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          637372
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          12199
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          15071
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V30" name="num_horas_llega" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        num_horas_llega
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V31" name="tip_uso_agua_beber" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_uso_agua_beber
+      </labl>
+      <valrng>
+        <range min="1" max="6"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          590284
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          63578
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          265
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          7642
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          380
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          2493
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V32" name="tip_elimina_basura" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_elimina_basura
+      </labl>
+      <valrng>
+        <range min="1" max="7"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          650240
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          2366
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          703
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          1974
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          827
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          4724
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          3808
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V33" name="ind_tiene_cocina" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_cocina
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          641531
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          23111
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V34" name="tip_prepara_alimentos" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_prepara_alimentos
+      </labl>
+      <valrng>
+        <range min="1" max="5"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          532211
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          3463
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          88119
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          31027
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          9822
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V35" name="tip_uso_cocina" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_uso_cocina
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          492236
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          150619
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          16477
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          5310
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V36" name="tip_energia_cocina" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_energia_cocina
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          35413
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          546966
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          68868
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          687
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          239
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          1835
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          5324
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          5310
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V37" name="ind_tiene_nevera" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_nevera
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          504032
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          160610
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V38" name="ind_tiene_lavadora" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_lavadora
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          252329
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          412313
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V39" name="ind_tiene_pc" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_pc
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          97146
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          567496
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V40" name="ind_tiene_internet" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_internet
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          210572
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          454070
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V41" name="ind_tiene_moto" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_moto
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          112639
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          552003
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V42" name="ind_tiene_tractor" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_tractor
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          2635
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          662007
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V43" name="ind_tiene_carro" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_carro
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          25242
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          639400
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V44" name="ind_tiene_bien_raiz" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tiene_bien_raiz
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          18240
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          646402
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V45" name="ind_gasto_alimento" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_alimento
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          620746
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          4831
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          39065
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V46" name="vlr_gasto_alimento" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_alimento
+      </labl>
+      <valrng>
+        <range min="0" max="10000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        10000000
+      </sumStat>
+      <sumStat type="mean">
+        331176.598
+      </sumStat>
+      <sumStat type="stdev">
+        237649.562
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V47" name="ind_gasto_transporte" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_transporte
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          366350
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          231316
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          66976
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V48" name="vlr_gasto_transporte" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_transporte
+      </labl>
+      <valrng>
+        <range min="0" max="9000009"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        9000009
+      </sumStat>
+      <sumStat type="mean">
+        72168.345
+      </sumStat>
+      <sumStat type="stdev">
+        112880.74
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V49" name="ind_gasto_educacion" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_educacion
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          95402
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          554544
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          14696
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V50" name="vlr_gasto_educacion" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_educacion
+      </labl>
+      <valrng>
+        <range min="0" max="10000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        10000000
+      </sumStat>
+      <sumStat type="mean">
+        24333.871
+      </sumStat>
+      <sumStat type="stdev">
+        144879.62
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V51" name="ind_gasto_salud" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_salud
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          104513
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          507999
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          52130
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V52" name="vlr_gasto_salud" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_salud
+      </labl>
+      <valrng>
+        <range min="0" max="9940000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        9940000
+      </sumStat>
+      <sumStat type="mean">
+        11251.735
+      </sumStat>
+      <sumStat type="stdev">
+        68049.952
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V53" name="ind_gasto_serv_publicos" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_serv_publicos
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          555234
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          92127
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          17281
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V54" name="vlr_gasto_serv_publicos" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_serv_publicos
+      </labl>
+      <valrng>
+        <range min="0" max="9000003"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        9000003
+      </sumStat>
+      <sumStat type="mean">
+        110073.443
+      </sumStat>
+      <sumStat type="stdev">
+        139872.529
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V55" name="ind_gasto_celular" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_celular
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          64704
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          586754
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          13184
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V56" name="vlr_gasto_celular" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_celular
+      </labl>
+      <valrng>
+        <range min="0" max="6500000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        6500000
+      </sumStat>
+      <sumStat type="mean">
+        4396.813
+      </sumStat>
+      <sumStat type="stdev">
+        25322.319
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V57" name="ind_gasto_arriendo" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_arriendo
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          361418
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          298114
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          5110
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V58" name="vlr_gasto_arriendo" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_arriendo
+      </labl>
+      <valrng>
+        <range min="0" max="10000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        10000000
+      </sumStat>
+      <sumStat type="mean">
+        171240.589
+      </sumStat>
+      <sumStat type="stdev">
+        245599.504
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V59" name="ind_gasto_otros" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_gasto_otros
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          84571
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          557269
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          22802
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V60" name="vlr_gasto_otros" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_gasto_otros
+      </labl>
+      <valrng>
+        <range min="0" max="10000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        10000000
+      </sumStat>
+      <sumStat type="mean">
+        42723.313
+      </sumStat>
+      <sumStat type="stdev">
+        270385.953
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V61" name="vlr_total_gastos" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_total_gastos
+      </labl>
+      <valrng>
+        <range min="0" max="20350000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        20350000
+      </sumStat>
+      <sumStat type="mean">
+        767364.708
+      </sumStat>
+      <sumStat type="stdev">
+        583126.575
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V62" name="num_habita_vivienda" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_habita_vivienda
+      </labl>
+      <valrng>
+        <range min="1" max="4"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          115538
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          214033
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          78183
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          256888
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V63" name="ind_evento_inundacion" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_evento_inundacion
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          39719
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          624923
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V64" name="num_evento_inundacion" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_evento_inundacion
+      </labl>
+      <valrng>
+        <range min="0" max="10"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          624923
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          8117
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          9238
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          7565
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          2932
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          4096
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          1307
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          389
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          840
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          385
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          4850
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V65" name="ind_evento_avalancha" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_evento_avalancha
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          2656
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          661986
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V66" name="num_evento_avalancha" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_evento_avalancha
+      </labl>
+      <valrng>
+        <range min="0" max="10"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          661986
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          1254
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          651
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          363
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          120
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          114
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          51
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          11
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          23
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          11
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          58
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V67" name="ind_evento_terremoto" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_evento_terremoto
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          390
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          664252
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V68" name="num_evento_terremoto" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_evento_terremoto
+      </labl>
+      <valrng>
+        <range min="0" max="10"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          664252
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          239
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          68
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          33
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          21
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          11
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          4
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          5
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          9
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V69" name="ind_evento_incendio" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_evento_incendio
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          3657
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          660985
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V70" name="num_evento_incendio" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_evento_incendio
+      </labl>
+      <valrng>
+        <range min="0" max="10"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          660985
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          2798
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          468
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          250
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          45
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          65
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          2
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          2
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          6
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          6
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          15
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V71" name="ind_evento_vendaval" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_evento_vendaval
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          12145
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          652497
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V72" name="num_evento_vendaval" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_evento_vendaval
+      </labl>
+      <valrng>
+        <range min="0" max="10"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          652497
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          5430
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          2912
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          1763
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          502
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          728
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          159
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          46
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          114
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          57
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          434
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V73" name="ind_evento_hundimiento" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_evento_hundimiento
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          2671
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          661971
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V74" name="num_evento_hundimiento" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_evento_hundimiento
+      </labl>
+      <valrng>
+        <range min="0" max="10"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          661971
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          1296
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          577
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          386
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          98
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          121
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          52
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          18
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          24
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          99
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V75" name="num_personas_posibles" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        num_personas_posibles
+      </labl>
+      <valrng>
+        <range min="1" max="24"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        24
+      </sumStat>
+      <sumStat type="mean">
+        3.62
+      </sumStat>
+      <sumStat type="stdev">
+        1.707
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V76" name="num_personas_hogar" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        num_personas_hogar
+      </labl>
+      <valrng>
+        <range min="1" max="20"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          67065
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          134564
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          175808
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          153412
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          74730
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          32226
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          14196
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          6448
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          3015
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          1580
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          11
+        </catValu>
+        <catStat type="freq">
+          671
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          12
+        </catValu>
+        <catStat type="freq">
+          396
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          299
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          14
+        </catValu>
+        <catStat type="freq">
+          98
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          15
+        </catValu>
+        <catStat type="freq">
+          30
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          16
+        </catValu>
+        <catStat type="freq">
+          32
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          17
+        </catValu>
+        <catStat type="freq">
+          34
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          18
+        </catValu>
+        <catStat type="freq">
+          18
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          20
+        </catValu>
+        <catStat type="freq">
+          20
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V77" name="ide_persona" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ide_persona
+      </labl>
+      <valrng>
+        <range min="1" max="20"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          255078
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          188014
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          120732
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          62129
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          23776
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          8830
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          3459
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          1431
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          625
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          290
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          11
+        </catValu>
+        <catStat type="freq">
+          132
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          12
+        </catValu>
+        <catStat type="freq">
+          71
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          38
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          14
+        </catValu>
+        <catStat type="freq">
+          15
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          15
+        </catValu>
+        <catStat type="freq">
+          8
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          16
+        </catValu>
+        <catStat type="freq">
+          6
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          17
+        </catValu>
+        <catStat type="freq">
+          4
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          18
+        </catValu>
+        <catStat type="freq">
+          2
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          19
+        </catValu>
+        <catStat type="freq">
+          1
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          20
+        </catValu>
+        <catStat type="freq">
+          1
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V78" name="sexo_persona" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        sexo_persona
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          301043
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          363599
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V79" name="ori_persona" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ori_persona
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          657068
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          7574
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V80" name="tip_documento" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_documento
+      </labl>
+      <valrng>
+        <range min="1" max="8"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          61934
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          110224
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          484910
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          1112
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          946
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          28
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          121
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          5367
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V81" name="edad_calculada" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        edad_calculada
+      </labl>
+      <valrng>
+        <range min="0" max="117"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        117
+      </sumStat>
+      <sumStat type="mean">
+        34.704
+      </sumStat>
+      <sumStat type="stdev">
+        21.792
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V82" name="tip_parentesco" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_parentesco
+      </labl>
+      <valrng>
+        <range min="1" max="19"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          255078
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          95753
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          228075
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          32827
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          13169
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          13942
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          3940
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          718
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          2200
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          1175
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          11
+        </catValu>
+        <catStat type="freq">
+          7873
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          12
+        </catValu>
+        <catStat type="freq">
+          1506
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          1976
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          14
+        </catValu>
+        <catStat type="freq">
+          2882
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          15
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          17
+        </catValu>
+        <catStat type="freq">
+          37
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          18
+        </catValu>
+        <catStat type="freq">
+          1
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          19
+        </catValu>
+        <catStat type="freq">
+          3471
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V83" name="tip_estado_civil" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_estado_civil
+      </labl>
+      <valrng>
+        <range min="1" max="5"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          146237
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          85042
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          24247
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          29601
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          379515
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V84" name="ind_conyuge_vive_hogar" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_conyuge_vive_hogar
+      </labl>
+      <valrng>
+        <range min="0" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          14
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          200776
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          30489
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          433363
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V85" name="ide_conyuge" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ide_conyuge
+      </labl>
+      <valrng>
+        <range min="0" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        69.585
+      </sumStat>
+      <sumStat type="stdev">
+        44.71
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V86" name="ind_padre_vive_hogar" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_padre_vive_hogar
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          261149
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          403493
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V87" name="ide_padre" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ide_padre
+      </labl>
+      <valrng>
+        <range min="0" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        60.134
+      </sumStat>
+      <sumStat type="stdev">
+        47.77
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V88" name="ind_pariente_domestico" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_pariente_domestico
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          1
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          664641
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V89" name="ide_serv_domestico" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ide_serv_domestico
+      </labl>
+      <valrng>
+        <range min="0" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        98.097
+      </sumStat>
+      <sumStat type="stdev">
+        9.411
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V90" name="ind_discap_ver" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_ver
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          20148
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          644494
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V91" name="ind_discap_oir" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_oir
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          11663
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          652979
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V92" name="ind_discap_hablar" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_hablar
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          9437
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          655205
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V93" name="ind_discap_moverse" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_moverse
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          20042
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          644600
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V94" name="ind_discap_baarse" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_baÃ±arse
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          11896
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          652746
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V95" name="ind_discap_salir" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_salir
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          23967
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          640675
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V96" name="ind_discap_entender" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_entender
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          12524
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          652118
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V97" name="ind_discap_ninguna" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_discap_ninguna
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          618706
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          45936
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V98" name="tip_seg_social" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_seg_social
+      </labl>
+      <valrng>
+        <range min="0" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          60085
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          239689
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          2454
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          357675
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          4739
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V99" name="ind_enfermo_30" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_enfermo_30
+      </labl>
+      <valrng>
+        <range min="1" max="2"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          104397
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          560245
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V100" name="ind_acudio_salud" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_acudio_salud
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          92690
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          11707
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          560245
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V101" name="ind_fue_atendido_salud" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_fue_atendido_salud
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          90386
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          18
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          574238
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V102" name="ind_esta_embarazada" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_esta_embarazada
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          5013
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          262517
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          397112
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V103" name="ind_tuvo_hijos" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_tuvo_hijos
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          224289
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          104029
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          336324
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V104" name="tip_cuidado_nios" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_cuidado_niÃ±os
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          15184
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          23461
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          249
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          211
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          5016
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          134
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          5
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          113
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          620269
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V105" name="ind_recibe_comida" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_recibe_comida
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          42629
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          1744
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          620269
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V106" name="ind_leer_escribir" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_leer_escribir
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          585456
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          34813
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          44373
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V107" name="ind_estudia" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_estudia
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          147040
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          473229
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          44373
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V108" name="niv_educativo" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        niv_educativo
+      </labl>
+      <valrng>
+        <range min="0" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          24743
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          13804
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          198051
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          128841
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          199634
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          36601
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          18076
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          519
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          44373
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V109" name="grado_alcanzado" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        grado_alcanzado
+      </labl>
+      <valrng>
+        <range min="0" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.444
+      </sumStat>
+      <sumStat type="stdev">
+        23.455
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V110" name="ind_fondo_pensiones" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        ind_fondo_pensiones
+      </labl>
+      <valrng>
+        <range min="1" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          92075
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          423737
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          16405
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          132425
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V111" name="tip_actividad_mes" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        tip_actividad_mes
+      </labl>
+      <valrng>
+        <range min="0" max="9"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          0
+        </catValu>
+        <catStat type="freq">
+          39864
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          238932
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          47350
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          117866
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          117048
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          181
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          15354
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          15607
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          72440
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V112" name="num_sem_buscando" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        num_sem_buscando
+      </labl>
+      <valrng>
+        <range min="1" max="999"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V113" name="tip_empleado" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        tip_empleado
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V114" name="ind_ingr_salario" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_salario
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V115" name="vlr_ingr_salario" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_salario
+      </labl>
+      <valrng>
+        <range min="0" max="28000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        28000000
+      </sumStat>
+      <sumStat type="mean">
+        135653.63
+      </sumStat>
+      <sumStat type="stdev">
+        401424.16
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V116" name="ind_ingr_honorarios" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_honorarios
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        81.078
+      </sumStat>
+      <sumStat type="stdev">
+        37.734
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V117" name="vlr_ingr_honorarios" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_honorarios
+      </labl>
+      <valrng>
+        <range min="0" max="30000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        30000000
+      </sumStat>
+      <sumStat type="mean">
+        92953.392
+      </sumStat>
+      <sumStat type="stdev">
+        297145.111
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V118" name="ind_ingr_cosecha" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_cosecha
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        98.812
+      </sumStat>
+      <sumStat type="stdev">
+        4.157
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V119" name="num_mes_ingr_cosecha" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        num_mes_ingr_cosecha
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        98.955
+      </sumStat>
+      <sumStat type="stdev">
+        2.049
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V120" name="vlr_ingr_cosecha" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_cosecha
+      </labl>
+      <valrng>
+        <range min="0" max="12000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        12000000
+      </sumStat>
+      <sumStat type="mean">
+        515.243
+      </sumStat>
+      <sumStat type="stdev">
+        50883.548
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V121" name="ind_ingr_pension" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_pension
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.554
+      </sumStat>
+      <sumStat type="stdev">
+        30.236
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V122" name="vlr_ingr_pension" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_pension
+      </labl>
+      <valrng>
+        <range min="0" max="23000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        23000000
+      </sumStat>
+      <sumStat type="mean">
+        24721.443
+      </sumStat>
+      <sumStat type="stdev">
+        192056.763
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V123" name="ind_ingr_remesa_pais" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_remesa_pais
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.562
+      </sumStat>
+      <sumStat type="stdev">
+        30.233
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V124" name="vlr_ingr_remesa_pais" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_remesa_pais
+      </labl>
+      <valrng>
+        <range min="0" max="4000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        4000000
+      </sumStat>
+      <sumStat type="mean">
+        6007.158
+      </sumStat>
+      <sumStat type="stdev">
+        49845.572
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V125" name="ind_ingr_remesa_exterior" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_remesa_exterior
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.571
+      </sumStat>
+      <sumStat type="stdev">
+        30.229
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V126" name="vlr_ingr_remesa_exterior" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_remesa_exterior
+      </labl>
+      <valrng>
+        <range min="0" max="30000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        30000000
+      </sumStat>
+      <sumStat type="mean">
+        1119.383
+      </sumStat>
+      <sumStat type="stdev">
+        47412.647
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V127" name="ind_ingr_arriendos" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_arriendos
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.564
+      </sumStat>
+      <sumStat type="stdev">
+        30.231
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V128" name="vlr_ingr_arriendos" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_arriendos
+      </labl>
+      <valrng>
+        <range min="0" max="7500000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        7500000
+      </sumStat>
+      <sumStat type="mean">
+        4067.398
+      </sumStat>
+      <sumStat type="stdev">
+        56693.198
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V129" name="ind_otros_ingresos" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_otros_ingresos
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.569
+      </sumStat>
+      <sumStat type="stdev">
+        30.23
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V130" name="vlr_otros_ingresos" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_otros_ingresos
+      </labl>
+      <valrng>
+        <range min="0" max="8800000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        8800000
+      </sumStat>
+      <sumStat type="mean">
+        1015.74
+      </sumStat>
+      <sumStat type="stdev">
+        27970.843
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V131" name="ind_ingr_estado" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ind_ingr_estado
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.517
+      </sumStat>
+      <sumStat type="stdev">
+        30.248
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V132" name="vlr_ingr_fam_accion" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_fam_accion
+      </labl>
+      <valrng>
+        <range min="0" max="1000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        1000000
+      </sumStat>
+      <sumStat type="mean">
+        1152.23
+      </sumStat>
+      <sumStat type="stdev">
+        11132.819
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V133" name="vlr_ingr_col_mayor" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_col_mayor
+      </labl>
+      <valrng>
+        <range min="0" max="1100000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        1100000
+      </sumStat>
+      <sumStat type="mean">
+        2296.901
+      </sumStat>
+      <sumStat type="stdev">
+        16173.585
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V134" name="vlr_ingr_otro_subsidio" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        vlr_ingr_otro_subsidio
+      </labl>
+      <valrng>
+        <range min="0" max="16000000"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        0
+      </sumStat>
+      <sumStat type="max">
+        16000000
+      </sumStat>
+      <sumStat type="mean">
+        971.796
+      </sumStat>
+      <sumStat type="stdev">
+        34439.087
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V135" name="grupo" files="F1" intrvl="discrete">
+      <location width="1"/>
+      <labl>
+        grupo
+      </labl>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          A
+        </catValu>
+        <catStat type="freq">
+          69918
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B
+        </catValu>
+        <catStat type="freq">
+          255158
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C
+        </catValu>
+        <catStat type="freq">
+          262095
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D
+        </catValu>
+        <catStat type="freq">
+          77471
+        </catStat>
+      </catgry>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V136" name="nivel" files="F1" intrvl="discrete">
+      <location width="3"/>
+      <labl>
+        nivel
+      </labl>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          B04
+        </catValu>
+        <catStat type="freq">
+          41597
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B03
+        </catValu>
+        <catStat type="freq">
+          39946
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B05
+        </catValu>
+        <catStat type="freq">
+          38185
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B06
+        </catValu>
+        <catStat type="freq">
+          35708
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B07
+        </catValu>
+        <catStat type="freq">
+          34416
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B02
+        </catValu>
+        <catStat type="freq">
+          34262
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C01
+        </catValu>
+        <catStat type="freq">
+          32384
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          B01
+        </catValu>
+        <catStat type="freq">
+          31044
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C02
+        </catValu>
+        <catStat type="freq">
+          28405
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C03
+        </catValu>
+        <catStat type="freq">
+          25115
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          A05
+        </catValu>
+        <catStat type="freq">
+          23656
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C04
+        </catValu>
+        <catStat type="freq">
+          22363
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C05
+        </catValu>
+        <catStat type="freq">
+          20583
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D21
+        </catValu>
+        <catStat type="freq">
+          18770
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          A04
+        </catValu>
+        <catStat type="freq">
+          18057
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C06
+        </catValu>
+        <catStat type="freq">
+          17344
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C07
+        </catValu>
+        <catStat type="freq">
+          15167
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C08
+        </catValu>
+        <catStat type="freq">
+          13738
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          A03
+        </catValu>
+        <catStat type="freq">
+          13190
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C09
+        </catValu>
+        <catStat type="freq">
+          13175
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C10
+        </catValu>
+        <catStat type="freq">
+          11092
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C11
+        </catValu>
+        <catStat type="freq">
+          9900
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C12
+        </catValu>
+        <catStat type="freq">
+          9731
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          A02
+        </catValu>
+        <catStat type="freq">
+          9383
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C14
+        </catValu>
+        <catStat type="freq">
+          8344
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C13
+        </catValu>
+        <catStat type="freq">
+          8122
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C15
+        </catValu>
+        <catStat type="freq">
+          7730
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C16
+        </catValu>
+        <catStat type="freq">
+          6800
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C17
+        </catValu>
+        <catStat type="freq">
+          6081
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          C18
+        </catValu>
+        <catStat type="freq">
+          6021
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D02
+        </catValu>
+        <catStat type="freq">
+          5645
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          A01
+        </catValu>
+        <catStat type="freq">
+          5632
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D01
+        </catValu>
+        <catStat type="freq">
+          5535
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D04
+        </catValu>
+        <catStat type="freq">
+          4650
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D03
+        </catValu>
+        <catStat type="freq">
+          4336
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D05
+        </catValu>
+        <catStat type="freq">
+          4063
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D06
+        </catValu>
+        <catStat type="freq">
+          3837
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D08
+        </catValu>
+        <catStat type="freq">
+          3353
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D07
+        </catValu>
+        <catStat type="freq">
+          3202
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D09
+        </catValu>
+        <catStat type="freq">
+          2767
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D10
+        </catValu>
+        <catStat type="freq">
+          2614
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D12
+        </catValu>
+        <catStat type="freq">
+          2478
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D11
+        </catValu>
+        <catStat type="freq">
+          2393
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D13
+        </catValu>
+        <catStat type="freq">
+          2360
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D14
+        </catValu>
+        <catStat type="freq">
+          2063
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D15
+        </catValu>
+        <catStat type="freq">
+          1914
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D16
+        </catValu>
+        <catStat type="freq">
+          1753
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D17
+        </catValu>
+        <catStat type="freq">
+          1720
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D18
+        </catValu>
+        <catStat type="freq">
+          1472
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D19
+        </catValu>
+        <catStat type="freq">
+          1322
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          D20
+        </catValu>
+        <catStat type="freq">
+          1224
+        </catStat>
+      </catgry>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V137" name="ID_BAR_VER_v2" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ID_BAR_VER_v2
+      </labl>
+      <valrng>
+        <range min="101" max="9903"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        101
+      </sumStat>
+      <sumStat type="max">
+        9903
+      </sumStat>
+      <sumStat type="mean">
+        1471.306
+      </sumStat>
+      <sumStat type="stdev">
+        957.212
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V138" name="BAR_VER_v2" files="F1" intrvl="discrete">
+      <location width="21"/>
+      <labl>
+        BAR_VER_v2
+      </labl>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V139" name="COM_CORR_v2" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        COM_CORR_v2
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        14.449
+      </sumStat>
+      <sumStat type="stdev">
+        9.554
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V140" name="CORREGIMIE_v2" files="F1" intrvl="discrete">
+      <location width="13"/>
+      <labl>
+        CORREGIMIE_v2
+      </labl>
+      <sumStat type="vald">
+        22364
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          La Buitrera
+        </catValu>
+        <catStat type="freq">
+          9035
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Montebello
+        </catValu>
+        <catStat type="freq">
+          5656
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Navarro
+        </catValu>
+        <catStat type="freq">
+          4086
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Golondrinas
+        </catValu>
+        <catStat type="freq">
+          1559
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Los Andes
+        </catValu>
+        <catStat type="freq">
+          608
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Felidia
+        </catValu>
+        <catStat type="freq">
+          388
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Pance
+        </catValu>
+        <catStat type="freq">
+          269
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Villacarmelo
+        </catValu>
+        <catStat type="freq">
+          227
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          El Saladito
+        </catValu>
+        <catStat type="freq">
+          172
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Pichinde
+        </catValu>
+        <catStat type="freq">
+          121
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          La Castilla
+        </catValu>
+        <catStat type="freq">
+          92
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          El Hormiguero
+        </catValu>
+        <catStat type="freq">
+          64
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          Suelo Expansi
+        </catValu>
+        <catStat type="freq">
+          38
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          La Leonera
+        </catValu>
+        <catStat type="freq">
+          25
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          La Elvira
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          La Paz
+        </catValu>
+        <catStat type="freq">
+          5
+        </catStat>
+      </catgry>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V141" name="edad_qq" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        edad_qq
+      </labl>
+      <valrng>
+        <range min="1" max="20"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          44373
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          47095
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          51315
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          53723
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          56190
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          53516
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          7
+        </catValu>
+        <catStat type="freq">
+          47240
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          8
+        </catValu>
+        <catStat type="freq">
+          45214
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          9
+        </catValu>
+        <catStat type="freq">
+          41085
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          10
+        </catValu>
+        <catStat type="freq">
+          41291
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          11
+        </catValu>
+        <catStat type="freq">
+          42472
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          12
+        </catValu>
+        <catStat type="freq">
+          39644
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          13
+        </catValu>
+        <catStat type="freq">
+          31965
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          14
+        </catValu>
+        <catStat type="freq">
+          24446
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          15
+        </catValu>
+        <catStat type="freq">
+          17220
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          16
+        </catValu>
+        <catStat type="freq">
+          12429
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          17
+        </catValu>
+        <catStat type="freq">
+          8411
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          18
+        </catValu>
+        <catStat type="freq">
+          4599
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          19
+        </catValu>
+        <catStat type="freq">
+          1844
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          20
+        </catValu>
+        <catStat type="freq">
+          570
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V142" name="gr_edad_4" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        gr_edad_4
+      </labl>
+      <valrng>
+        <range min="1" max="4"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          142783
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          109913
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          310462
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          101484
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V143" name="gr_edad_6" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        gr_edad_6
+      </labl>
+      <valrng>
+        <range min="1" max="6"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <catgry>
+        <catValu>
+          1
+        </catValu>
+        <catStat type="freq">
+          53588
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          2
+        </catValu>
+        <catStat type="freq">
+          58383
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          3
+        </catValu>
+        <catStat type="freq">
+          62290
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          4
+        </catValu>
+        <catStat type="freq">
+          111158
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          5
+        </catValu>
+        <catStat type="freq">
+          277739
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          6
+        </catValu>
+        <catStat type="freq">
+          101484
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V144" name="ID_COM_COR_final" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ID_COM_COR_final
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        14.444
+      </sumStat>
+      <sumStat type="stdev">
+        9.512
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V145" name="ID_BAR_VER_final" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        ID_BAR_VER_final
+      </labl>
+      <valrng>
+        <range min="101" max="9905"/>
+      </valrng>
+      <sumStat type="vald">
+        664642
+      </sumStat>
+      <sumStat type="invd">
+        0
+      </sumStat>
+      <sumStat type="min">
+        101
+      </sumStat>
+      <sumStat type="max">
+        9905
+      </sumStat>
+      <sumStat type="mean">
+        1484.743
+      </sumStat>
+      <sumStat type="stdev">
+        1009.159
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V146" name="cod_comuna" files="F1" dcml="0" intrvl="contin">
+      <labl>
+        cod_comuna
+      </labl>
+      <valrng>
+        <range min="1" max="99"/>
+      </valrng>
+      <sumStat type="vald">
+        642857
+      </sumStat>
+      <sumStat type="invd">
+        21785
+      </sumStat>
+      <sumStat type="min">
+        1
+      </sumStat>
+      <sumStat type="max">
+        99
+      </sumStat>
+      <sumStat type="mean">
+        12.993
+      </sumStat>
+      <sumStat type="stdev">
+        5.325
+      </sumStat>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V147" name="cod_corregimiento" files="F1" dcml="0" intrvl="discrete">
+      <labl>
+        cod_corregimiento
+      </labl>
+      <valrng>
+        <range min="51" max="65"/>
+      </valrng>
+      <sumStat type="vald">
+        21785
+      </sumStat>
+      <sumStat type="invd">
+        642857
+      </sumStat>
+      <catgry>
+        <catValu>
+          54
+        </catValu>
+        <catStat type="freq">
+          8944
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          64
+        </catValu>
+        <catStat type="freq">
+          5834
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          51
+        </catValu>
+        <catStat type="freq">
+          3328
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          65
+        </catValu>
+        <catStat type="freq">
+          1569
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          56
+        </catValu>
+        <catStat type="freq">
+          622
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          59
+        </catValu>
+        <catStat type="freq">
+          396
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          53
+        </catValu>
+        <catStat type="freq">
+          289
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          55
+        </catValu>
+        <catStat type="freq">
+          276
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          60
+        </catValu>
+        <catStat type="freq">
+          187
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          57
+        </catValu>
+        <catStat type="freq">
+          136
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          62
+        </catValu>
+        <catStat type="freq">
+          91
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          52
+        </catValu>
+        <catStat type="freq">
+          64
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          58
+        </catValu>
+        <catStat type="freq">
+          25
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          61
+        </catValu>
+        <catStat type="freq">
+          19
+        </catStat>
+      </catgry>
+      <catgry>
+        <catValu>
+          63
+        </catValu>
+        <catStat type="freq">
+          5
+        </catStat>
+      </catgry>
+      <catgry missing="Y">
+        <catValu>
+          Sysmiss
+        </catValu>
+        <catStat type="freq">
+          642857
+        </catStat>
+      </catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+  </dataDscr>
+</codeBook>

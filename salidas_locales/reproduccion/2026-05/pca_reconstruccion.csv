@@ -1,0 +1,17 @@
+escenario,rango,indicador,error_absoluto_medio_pp
+crudo,1,educacion,2.455582818605587
+crudo,1,actividad,2.0962346584843488
+crudo,1,internet,2.9537761153702906
+crudo,1,acueducto,3.4836641012435177
+crudo,2,educacion,2.0138073026531917
+crudo,2,actividad,1.6942930337028053
+crudo,2,internet,2.8094976684706356
+crudo,2,acueducto,1.0418456437811208
+ajustado,1,educacion,2.6814304502330852
+ajustado,1,actividad,1.9538342919756708
+ajustado,1,internet,2.0117304369018876
+ajustado,1,acueducto,3.389201851008407
+ajustado,2,educacion,2.299945614019076
+ajustado,2,actividad,1.5798064276608195
+ajustado,2,internet,1.9361415208606874
+ajustado,2,acueducto,1.0115230715878871
